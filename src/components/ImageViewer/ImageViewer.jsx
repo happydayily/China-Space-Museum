@@ -1,45 +1,79 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { findAssetSourceRecord, resolveAssetSource } from '../../utils/assetRegistry'
+import { findAssetSourceRecord, getAssetsByIds, resolveAssetSource } from '../../utils/assetRegistry'
+import { followLink } from '../../utils/navigation'
+import PhotoStage from './PhotoStage'
+import './viewer.css'
 
-function PhotoDialog({ asset, source, url, onClose }) {
+export function PhotoDialog({ items, index, onSelect, onClose, guided = false }) {
   const ref = useRef(null)
   const [fullscreen, setFullscreen] = useState(false)
-  useEffect(() => {
+  const [zoom, setZoom] = useState(0)
+  const { asset, guide, destination, title, action } = items[index]
+  const source = findAssetSourceRecord(asset)
+  const url = resolveAssetSource(asset)
+
+  useLayoutEffect(() => {
     const dialog = ref.current
-    const update = () => setFullscreen(Boolean(document.fullscreenElement))
     dialog.showModal()
-    document.addEventListener('fullscreenchange', update)
-    return () => {
-      document.removeEventListener('fullscreenchange', update)
-      dialog.close()
-    }
+    return () => dialog.close()
   }, [])
 
-  const toggleFullscreen = async () => {
+  useEffect(() => {
+    const update = () => setFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', update)
+    return () => document.removeEventListener('fullscreenchange', update)
+  }, [])
+
+  useLayoutEffect(() => {
+    ref.current.scrollTop = 0
+    setZoom(0)
+  }, [asset])
+
+  async function toggleFullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen()
       else await ref.current.querySelector('.lightbox-stage').requestFullscreen()
     } catch {
-      // The dialog remains usable when the browser disallows full screen.
+      // The image, zoom and panning controls stay available in the dialog.
     }
   }
+
+  function move(direction) {
+    if (items.length < 2) return
+    onSelect((index + items.length + direction) % items.length)
+  }
+
+  function keys(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    if (zoom && e.target.classList.contains('photo-window')) return
+    e.preventDefault()
+    move(e.key === 'ArrowLeft' ? -1 : 1)
+  }
+
   return createPortal(
-    <dialog className="image-lightbox" aria-label={asset.name} ref={ref} onCancel={onClose}>
-      <div className="lightbox-toolbar">
-        <span>影像资料 · 中国航天发展史数字博物馆</span>
-        <div>
-          {document.fullscreenEnabled && <button type="button" onClick={toggleFullscreen}>全屏查看</button>}
-          <button type="button" onClick={onClose} aria-label="关闭图片">关闭 ×</button>
-        </div>
-      </div>
-      <div className="lightbox-stage">
-        <img src={url} alt={asset.description || asset.name} />
-        {fullscreen && <button type="button" onClick={toggleFullscreen}>退出全屏</button>}
-      </div>
-      <aside className="lightbox-meta">
-        <span>{asset.exhibitType}</span>
-        <h2>{asset.name}</h2>
+    <dialog className="image-lightbox" aria-label={guided ? '八站导览' : asset.name} ref={ref}
+      onKeyDown={keys} onCancel={e => { e.preventDefault(); onClose() }}>
+      <header className="lightbox-toolbar">
+        <span>{guided ? '八站导览' : '影像资料'} · 中国航天发展史</span>
+        {items.length > 1 && (
+          <div className="photo-pager" aria-label={guided ? '导览顺序' : '翻看展图'}>
+            <button type="button" onClick={() => move(-1)}>← {guided ? '上一站' : '上一张'}</button>
+            <span>{index + 1} / {items.length}</span>
+            <button type="button" onClick={() => move(1)}>{guided ? '下一站' : '下一张'} →</button>
+          </div>
+        )}
+        <button type="button" onClick={onClose} aria-label={guided ? '关闭导览' : '关闭图片'}>关闭 ×</button>
+      </header>
+      <PhotoStage asset={asset} url={url} zoom={zoom} onZoom={setZoom}
+        fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
+      <aside className="lightbox-meta" key={asset.id}>
+        <span>{guided ? '第 ' + (index + 1) + ' 站　·　' : ''}{asset.exhibitType}</span>
+        <h2 aria-live="polite">{title || asset.name}</h2>
+        {guide && <p className="photo-guide">{guide}</p>}
+        {destination && <a className="photo-visit" href={destination} onClick={e => followLink(e, 'tour')}>{action} ↗</a>}
+        {guided && <h3>{asset.name}</h3>}
         <p>{asset.description}</p>
         <dl>
           {asset.historicalImportance && <div><dt>历史意义</dt><dd>{asset.historicalImportance}</dd></div>}
@@ -59,7 +93,19 @@ function PhotoDialog({ asset, source, url, onClose }) {
 export default function ImageViewer({ asset, label, variant = 'main', caption }) {
   const url = resolveAssetSource(asset)
   const source = findAssetSourceRecord(asset)
-  const [open, setOpen] = useState(false)
+  const [gallery, setGallery] = useState(null)
+  const [index, setIndex] = useState(0)
+
+  function openPhoto(event) {
+    // Read the rendered exhibits in page order. A cover repeated in the story is one photo.
+    const page = event.currentTarget.closest('main')
+    const buttons = page?.querySelectorAll('[data-exhibit-id]') ?? []
+    const ids = [...new Set(Array.from(buttons, button => button.dataset.exhibitId))]
+    const items = getAssetsByIds(ids).map(photo => ({ asset: photo }))
+    const current = items.findIndex(item => item.asset.id === asset.id)
+    setIndex(Math.max(0, current))
+    setGallery(current < 0 ? [{ asset }] : items)
+  }
   const [failedUrl, setFailedUrl] = useState(null)
   const title = asset?.name || label || '数字航天展品'
   if (!url || failedUrl === url) return <p className="viewer-placeholder">{title} · 暂无可用影像</p>
@@ -67,7 +113,7 @@ export default function ImageViewer({ asset, label, variant = 'main', caption })
   const cover = variant === 'cover'
   return (
     <figure className={inline ? 'asset-media' : 'image-viewer image-viewer--' + variant}>
-      <button className="image-viewer-trigger" type="button" onClick={() => setOpen(true)} aria-label={'放大查看' + title}>
+      <button className="image-viewer-trigger" type="button" data-exhibit-id={asset.id} onClick={openPhoto} aria-label={'放大查看' + title}>
         <img src={url} width={asset.width} height={asset.height} alt={asset.description || title} onError={() => setFailedUrl(url)} />
         <span className="image-viewer-zoom">放大查看 ↗</span>
       </button>
@@ -79,7 +125,7 @@ export default function ImageViewer({ asset, label, variant = 'main', caption })
           <small>来源 · {asset.sourceName || source?.source_name || '馆藏档案'}</small>
         </figcaption>
       )}
-      {open && <PhotoDialog asset={asset} source={source} url={url} onClose={() => setOpen(false)} />}
+      {gallery && <PhotoDialog items={gallery} index={index} onSelect={setIndex} onClose={() => setGallery(null)} />}
     </figure>
   )
 }

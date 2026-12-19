@@ -12,20 +12,27 @@ export default function useProcessPlayback(length, resetKey = '') {
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
-    observer.observe(container.current)
+    observer.observe(container.current.querySelector('[data-stage-visual]'))
     return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
     if (!playing || !visible || length < 2) return
     const timer = window.setInterval(() => {
-      if (!document.hidden) setStep(current => ({ key: resetKey, index: (current.index + 1) % length }))
+      if (!document.hidden && !document.querySelector('dialog[open]')) setStep(current => ({ key: resetKey, index: (current.index + 1) % length }))
     }, 4200)
     return () => window.clearInterval(timer)
   }, [length, resetKey, playing, visible])
 
   function select(index) {
     setPlaying(false)
+    // Enable the visitor to see the diagram even when choosing a step far below it.
+    const graphic = container.current.querySelector('[data-stage-visual]')
+    const controls = container.current.querySelector('.stage-controls')
+    const box = graphic.getBoundingClientRect()
+    if (box.top < 0 || box.bottom > innerHeight) {
+      controls.scrollIntoView({ behavior: 'instant', block: 'start' })
+    }
     setStep({ key: resetKey, index: (index + length) % length })
   }
 

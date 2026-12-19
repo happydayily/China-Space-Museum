@@ -7,7 +7,7 @@ export default function HallPage({ hall, origin, chapter }) {
   const grandHall = grandHalls.find((item) => item.id === hall.grandHallId)
 
   const from = grandHalls.find(item => item.id === origin)
-  const label = origin === 'timeline' ? '历史年表' : (from || grandHall).name
+  const label = origin === 'tour' ? '八站导览' : origin === 'timeline' ? '历史年表' : (from || grandHall).name
   const goBack = () => origin ? history.back() : visit('#grand-hall/' + hall.grandHallId)
 
   return (

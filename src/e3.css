@@ -1158,7 +1158,6 @@ button:focus-visible, a:focus-visible { outline-color: var(--museum-bronze); }
   .deep-dive-schematic--deep-space i,
   .deep-dive-schematic--deep-space em { font-size: 16px; }
 
-  .mission-process--crewed .crew-orbit-visual { min-height: 560px; }
 
   .official-media-card,
   .official-media-copy { min-width: 0; min-height: 0; height: auto; }

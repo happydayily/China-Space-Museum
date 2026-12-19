@@ -1,4 +1,5 @@
-import ProcessHeader from './ProcessHeader'
+import { CrewDiagram } from './MissionDiagrams'
+import ProcessHeader, { StageControls } from './ProcessHeader'
 import StageList from './StageList'
 import useProcessPlayback from './useProcessPlayback'
 
@@ -9,15 +10,14 @@ export default function CrewedOrbitProcess({ process }) {
 
   return (
     <section ref={playback.container} data-playing={playback.playing} className="mission-process mission-process--crewed">
-      <ProcessHeader process={process} playback={playback} />
+      <ProcessHeader process={process} />
       <div className="process-stats">
         {process.stats.map((stat) => <div key={stat.label}><span>{stat.label}</span><strong>{stat.value}</strong></div>)}
       </div>
+      <StageControls playback={playback} />
       <div className="crewed-process-layout">
-        <div className={`crew-orbit-visual crew-orbit-visual--${activeStage.id}`}>
-          <div className="orbit-earth"><span>地球</span></div>
-          <div className="near-earth-orbit"><i className="crew-spacecraft" /></div>
-          <div className="orbit-count"><strong>14</strong><span>圈近地绕飞</span></div>
+        <div className="crew-orbit-visual" data-stage-visual="">
+          <CrewDiagram stage={activeStage} />
           <div className="active-stage-readout"><span>{String(activeIndex + 1).padStart(2, '0')}</span><strong>{activeStage.title}</strong><p>{activeStage.description}</p></div>
         </div>
         <StageList stages={process.stages} activeIndex={activeIndex} onSelect={select} compact />

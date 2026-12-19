@@ -8,6 +8,7 @@ const statusLabels = {
 
 const mediaLabels = {
   'official-image': '官方图片',
+  'official-report': '官方通报',
   'official-video': '官方视频',
   'open-license-image': '开放许可影像',
   'mission-image': '任务影像',

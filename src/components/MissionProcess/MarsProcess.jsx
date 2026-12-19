@@ -1,4 +1,5 @@
-import ProcessHeader from './ProcessHeader'
+import { MarsDiagram } from './MissionDiagrams'
+import ProcessHeader, { StageControls } from './ProcessHeader'
 import useProcessPlayback from './useProcessPlayback'
 
 export default function MarsProcess({ process }) {
@@ -9,14 +10,10 @@ export default function MarsProcess({ process }) {
 
   return (
     <section ref={playback.container} data-playing={playback.playing} className="mission-process mission-process--mars">
-      <ProcessHeader process={process} playback={playback} />
-      <div className={`mars-visual mars-visual--${activeStage.chapterId}`}>
-        <div className="mars-sun"><span>太阳</span></div>
-        <div className="mars-earth"><span>地球</span></div>
-        <div className="mars-planet"><span>火星</span></div>
-        <div className="mars-transfer-line"><i /></div>
-        <div className="mars-lander"><i /></div>
-        <div className="mars-rover"><i /><span>祝融号</span></div>
+      <ProcessHeader process={process} />
+      <StageControls playback={playback} />
+      <div className="mars-visual" data-stage-visual="">
+        <MarsDiagram stage={activeStage} />
         <div className="mars-stage-readout"><span>{String(activeIndex + 1).padStart(2, '0')}</span><strong>{activeStage.title}</strong><p>{activeStage.description}</p></div>
       </div>
       <div className="mars-chapters">

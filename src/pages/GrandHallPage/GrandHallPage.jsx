@@ -24,7 +24,7 @@ const covers = {
   'toward-planets': ['curated-tianwen-16526f52a3ea', '2021 · 祝融号与着陆平台在火星上的合影', '当一条指令要飞行几分钟，探测器怎样自己选择落脚点？'],
 }
 
-export default function GrandHallPage({ hall, onBack, onOpenMission }) {
+export default function GrandHallPage({ hall, origin, onBack, onOpenMission }) {
   const [assetId, caption, question] = covers[hall.id]
   const Story = stories[hall.id]
   const missions = halls.filter((mission) => mission.grandHallId === hall.id)
@@ -32,7 +32,7 @@ export default function GrandHallPage({ hall, onBack, onOpenMission }) {
   return (
     <main className={`grand-hall-page grand-hall-page--${hall.id}`} style={{ '--hall-color': hall.color }}>
       <nav className="hall-page-nav">
-        <button type="button" onClick={onBack}>← 返回序厅</button>
+        <button type="button" onClick={onBack}>← 返回{origin === 'tour' ? '八站导览' : origin === 'timeline' ? '历史年表' : '序厅'}</button>
         <Brand />
         <MuseumSearch />
       </nav>

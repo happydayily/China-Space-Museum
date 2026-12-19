@@ -6,6 +6,7 @@ import { EntranceNav } from './components/MuseumNav'
 import Observatory from './components/SpaceScene/Observatory'
 import { followLink, RoutePosition, useMuseumRoute, visit } from './utils/navigation'
 
+const GuidedTour = lazy(() => import('./components/ImageViewer/GuidedTour'))
 const HallPage = lazy(() => import('./pages/HallPage/HallPage'))
 const GrandHallPage = lazy(() => import('./pages/GrandHallPage/GrandHallPage'))
 
@@ -16,10 +17,10 @@ export default function App() {
   if (mission) {
     page = <HallPage key={mission.id} hall={mission} chapter={chapter} origin={origin} />
   } else if (hall) {
-    page = <GrandHallPage key={hall.id} hall={hall} onBack={() => visit('#halls')}
+    page = <GrandHallPage key={hall.id} hall={hall} origin={origin} onBack={() => ['timeline','tour'].includes(origin) ? history.back() : visit('#halls')}
       onOpenMission={id => visit('#hall/' + id, hall.id)} />
   } else {
-    page = <Home expanded={route.expanded} />
+    page = <Home expanded={route.expanded} tour={route.tour} origin={origin} />
   }
   return (
     <Suspense fallback={<main className="route-loading" aria-live="polite">正在加载展厅…</main>}>
@@ -29,21 +30,22 @@ export default function App() {
   )
 }
 
-function Home({ expanded }) {
+function Home({ expanded, tour, origin }) {
   return (
     <main className="museum-shell">
       <EntranceNav />
+      {tour && <GuidedTour stop={tour} origin={origin} />}
       <section className="hero museum-hero" aria-label="序厅">
         <div className="museum-hero-copy">
           <p className="eyebrow">1956 — 2026</p>
           <h1>中国航天发展史</h1>
           <p>从东方红一号的第一声信号，<br />到天问二号在小行星上留下的印记。</p>
           <div className="hero-links">
-            <a className="primary-button" href="#halls" onClick={e => followLink(e)}>开始参观 <span aria-hidden="true">↓</span></a>
-            <a href="#timeline" onClick={e => followLink(e)}>按年份探索 <span aria-hidden="true">→</span></a>
+            <a className="primary-button" href="#halls" onClick={e => followLink(e)}>自由参观 <span aria-hidden="true">↓</span></a>
+            <a href="#tour/1" onClick={e => followLink(e, 'entrance')}>八站导览 <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <Observatory />
+        <Observatory active={!tour} />
       </section>
 
       <section className="museum-entrance" id="halls">

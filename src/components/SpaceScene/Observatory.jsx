@@ -22,7 +22,7 @@ const stars = Array.from({ length: 340 }, (_, i) => (
     r={i % 23 ? .75 : 1.55} opacity={.15 + (i % 7) * .09} />
 ))
 
-export default function Observatory() {
+export default function Observatory({ active }) {
   const stage = useRef(null)
   const [visible, setVisible] = useState(false)
   const [enabled, setEnabled] = useState(false)
@@ -30,11 +30,11 @@ export default function Observatory() {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting)
-      if (entry.isIntersecting && !enabled) setEnabled(supportsGlobe())
+      if (active && entry.isIntersecting && !enabled) setEnabled(supportsGlobe())
     })
     observer.observe(stage.current)
     return () => observer.disconnect()
-  }, [enabled])
+  }, [enabled, active])
 
   return (
     <>
@@ -52,7 +52,7 @@ export default function Observatory() {
         <div className="earth-disc" style={{ backgroundImage: 'url(' + earthMap + ')' }}>
           <SceneBoundary>
             <Suspense fallback={null}>
-              {enabled && <Globe texture={earthMap} moving={visible && !paused} />}
+              {enabled && <Globe texture={earthMap} moving={active && visible && !paused} />}
             </Suspense>
           </SceneBoundary>
         </div>

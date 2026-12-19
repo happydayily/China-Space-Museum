@@ -114,7 +114,7 @@ async function checkNavigation(page) {
   await page.getByRole('button', { name: '← 返回序厅' }).click()
   await page.waitForURL(base + '#halls')
   await checkAnchor(page, 'halls')
-  await page.locator('.hero-links a[href="#timeline"]').click()
+  await page.locator('.topbar a[href="#timeline"]').click()
   await page.locator('a[href="#timeline/all"]').click()
   assert.equal(await page.locator('.timeline-list article').count(), timeline.length)
   await page.locator('.timeline-list h3 a[href="#hall/chang-e/change-6"]').click()
@@ -134,11 +134,11 @@ async function checkNavigation(page) {
     const [x, y] = await page.locator('.moon-diagram circle').last().evaluate(el => [el.cx.baseVal.value, el.cy.baseVal.value])
     const moonDistance = Math.hypot(x - 857, y - 163)
     if (mission.id === 'change-1') {
-      assert.ok(moonDistance > 56 && moonDistance < 85, '嫦娥一号应在月球外侧环绕')
+      assert.ok(Math.abs(moonDistance - 86) < .1, '嫦娥一号应在月球外侧环绕')
     } else if (mission.id === 'change-3') {
       assert.ok(moonDistance <= 56, '嫦娥三号应在月面')
     } else {
-      assert.ok(Math.hypot(x - 143, y - 163) < .1, mission.name + ' 未返回地球')
+      assert.ok(Math.abs(Math.hypot(x - 143, y - 163) - 77) < .1, mission.name + ' 未返回地球')
     }
   }
   await page.reload()

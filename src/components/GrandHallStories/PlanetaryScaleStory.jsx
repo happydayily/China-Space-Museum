@@ -8,7 +8,7 @@ export default function PlanetaryScaleStory({ hall, nodes, missions, onOpenMissi
   const mission = missions.find((item) => item.id === 'tianwen')
   return (
     <div className="story-page story-page--planetary">
-      <StoryTour hallId={hall.id} items={[{ id: 'story-why', label: '展厅导言' }, { id: 'planetary-core', label: '行星际尺度' }, { id: 'deep-dive', label: '深空工程' }, { id: 'story-next', label: '展望' }]} />
+      <StoryTour hallId={hall.id} items={[{ id: 'story-why', label: '展厅导言' }, { id: 'planetary-core', label: '火星探测' }, { id: 'tianwen-2', label: '天问二号' }, { id: 'deep-dive', label: '深空工程' }, { id: 'story-next', label: '展望' }]} />
       <section className="story-why" id="story-why"><span className="section-kicker">展厅导言</span><p>{hall.hallWhyItMatters}</p></section>
       <section className="grand-story grand-story--planetary" id="planetary-core">
         <div className="story-heading"><span className="section-kicker">行星际尺度</span><h2>飞向火星的七个月</h2><p>从地球飞往火星，探测器要沿转移轨道飞行。下图为航程示意，距离未按比例绘制。</p></div>

@@ -1,3 +1,4 @@
+import ArchiveNote from './ArchiveNote'
 import AssetMedia from '../AssetMedia/AssetMedia'
 import StoryMedia from '../StoryMedia/StoryMedia'
 import StoryTour from './StoryTour'
@@ -17,6 +18,7 @@ export default function HumanSpaceflightStory({ hall, nodes, missions, onOpenMis
           <h2>从第一次飞天，<br />到在太空安家</h2>
           <p>神舟五号绕地球飞了十四圈。如今，航天员要在空间站工作和生活约半年。多出来的每一天，都需要可靠的补给、维护和地面支持。</p>
         </div>
+        <ArchiveNote id="project-921" />
         <div className="human-chapters">
           <article>
             <span>第一章 · 1992—2002</span>

@@ -1,8 +1,11 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
+import assets from '../data/assets.json'
 import grandHalls from '../data/grandHalls.json'
 import missions from '../data/halls.json'
 import timeline from '../data/timeline.json'
 import { followLink } from '../utils/navigation'
+
+const PhotoDialog = lazy(() => import('./ImageViewer/ImageViewer').then(module => ({ default: module.PhotoDialog })))
 
 export function Brand() {
   return (
@@ -21,7 +24,7 @@ export function Brand() {
 const directory = [
   ...grandHalls.map(h => ({
     title: h.name, group: '展厅 ' + h.index, info: h.subtitle,
-    text: h.nodes.map(node => node.name).join(' '), href: '#grand-hall/' + h.id,
+    text: [h.hallWhyItMatters, ...h.nodes.map(node => node.name)].join(' '), href: '#grand-hall/' + h.id,
   })),
   ...missions.map(m => ({
     title: m.name, group: '任务档案', info: m.year, text: m.introduction, href: '#hall/' + m.id,
@@ -30,17 +33,29 @@ const directory = [
 const events = timeline.map(item => ({
   title: item.title, group: item.year, info: item.category, text: item.description, href: item.destination,
 }))
+const photos = assets.filter(asset => asset.localPath).map(asset => ({
+  title: asset.name, group: '展图', info: asset.exhibitType, asset,
+  text: [asset.description, asset.keywords, asset.year].join(' '),
+}))
+const index = [
+  ...directory, ...events,
+  { title: '鹊桥中继通信', group: '展厅章节', info: '奔向月球', text: '月球背面通信 月背通信', href: '#grand-hall/to-the-moon/lunar-evidence' },
+  { title: '长征火箭运力比较', group: '展厅章节', info: '进入太空', text: '长征十号 运载火箭 火箭谱系', href: '#grand-hall/access-to-space/launch-core' },
+  ...photos,
+]
 
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s/g, '')
 
 export function MuseumSearch() {
   const modal = useRef(null)
   const [query, setQuery] = useState('')
+  const [photo, setPhoto] = useState(null)
   const term = normalize(query)
   const results = term
-    ? [...directory, ...events].filter(item => normalize([item.title, item.group, item.info, item.text].join(' ')).includes(term))
+    ? index.filter(item => normalize([item.title, item.group, item.info, item.text].join(' ')).includes(term))
         .sort((a, b) => Number(normalize(b.title).includes(term)) - Number(normalize(a.title).includes(term)))
     : directory
+  const matches = results.filter(item => item.asset).map(({ asset }) => ({ asset }))
 
   function openSearch() {
     const dialog = modal.current
@@ -61,28 +76,36 @@ export function MuseumSearch() {
       <dialog ref={modal} aria-label="全馆检索" onClick={e => { if (e.target === modal.current) modal.current.close() }}>
         <div className="search-panel">
           <div>
-            <input type="search" value={query} aria-label="搜索展厅、任务或年份" placeholder="搜索展厅、任务或年份"
+            <input type="search" value={query} aria-label="搜索展厅、任务、展图或年份" placeholder="搜展厅、任务、展图或年份"
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => {
                 if (e.key !== 'Enter' || e.nativeEvent.isComposing) return
                 // Closing the dialog restores focus to its trigger before keyup.
                 e.preventDefault()
-                modal.current.querySelector('a')?.click()
+                modal.current.querySelector('li :is(a,button)')?.click()
               }} />
             <button type="button" onClick={() => modal.current.close()}>关闭</button>
           </div>
           <p role="status">{term ? (results.length ? '找到 ' + results.length + ' 项' : '未找到相关展项，试试“神舟”或“2024”。') : '五座主题展厅与五份任务档案'}</p>
           <ul key={term}>
-            {results.map(({ title, group, info, href }) => (
-              <li key={group + title}>
-                <a href={href} onClick={e => { modal.current.close(); followLink(e) }}>
-                  <span>{group}</span><strong>{title}</strong><small>{info}</small><b aria-hidden="true">↗</b>
-                </a>
-              </li>
-            ))}
+            {results.map(({ title, group, info, href, asset }) => {
+              const caption = <><span>{group}</span><strong>{title}</strong><small>{info}</small><b aria-hidden="true">↗</b></>
+              return (
+                <li key={group + title}>
+                  {asset
+                    ? <button type="button" aria-haspopup="dialog" onClick={() => setPhoto(matches.findIndex(m => m.asset === asset))}>{caption}</button>
+                    : <a href={href} onClick={e => { modal.current.close(); followLink(e) }}>{caption}</a>}
+                </li>
+              )
+            })}
           </ul>
         </div>
       </dialog>
+      {photo !== null && (
+        <Suspense fallback={<span role="status">正在打开展图…</span>}>
+          <PhotoDialog items={matches} index={photo} onSelect={setPhoto} onClose={() => setPhoto(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }

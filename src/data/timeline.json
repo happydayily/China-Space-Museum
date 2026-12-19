@@ -1,7 +1,7 @@
 [
   {
     "id": "space-program-begins-1956",
-    "destination": "#grand-hall/access-to-space",
+    "destination": "#grand-hall/access-to-space/space-program-begins",
     "year": "1956",
     "title": "中国航天事业起步",
     "category": "中国航天起步",
@@ -29,7 +29,7 @@
   },
   {
     "id": "recoverable-satellite-1975",
-    "destination": "#grand-hall/space-based-china",
+    "destination": "#grand-hall/space-based-china/recoverable-satellite",
     "year": "1975",
     "title": "返回式卫星",
     "category": "卫星时代",
@@ -40,7 +40,7 @@
   },
   {
     "id": "project-921-1992",
-    "destination": "#grand-hall/humans-in-space/human-core",
+    "destination": "#grand-hall/humans-in-space/project-921",
     "year": "1992",
     "title": "921 工程",
     "category": "载人航天",

@@ -1,6 +1,6 @@
 # 中国航天发展史数字博物馆
 
-[**在线参观**](https://happydayily.github.io/China-Space-Museum/)　·　[历史年表](https://happydayily.github.io/China-Space-Museum/#timeline/all)　·　[展厅长图](docs/screenshots/review/latest/)　·　[更新记录](CHANGELOG.md)
+[**在线参观**](https://happydayily.github.io/China-Space-Museum/)　·　[八站导览](https://happydayily.github.io/China-Space-Museum/#tour/1)　·　[历史年表](https://happydayily.github.io/China-Space-Museum/#timeline/all)　·　[展厅长图](docs/screenshots/review/latest/)　·　[更新记录](CHANGELOG.md)
 
 [![中国航天发展史数字博物馆序厅](docs/screenshots/review/entrance.png)](https://happydayily.github.io/China-Space-Museum/)
 
@@ -18,15 +18,16 @@
 
 ## 如何参观
 
-- 用“全馆检索”输入展厅、任务或年份。试试“神舟五号”“嫦娥一号”或“2026”，按回车打开第一项。
+- 第一次来可以跟着[八站导览](https://happydayily.github.io/China-Space-Museum/#tour/1)看展。从一张报纸开始，看看[杨利伟手里的两面旗帜](https://happydayily.github.io/China-Space-Museum/#tour/3)，再找找[祝融号的摄影师](https://happydayily.github.io/China-Space-Museum/#tour/8)。进入展厅细看后，点“返回八站导览”就能回到原站。
+- 用“全馆检索”输入展厅、任务、展图或年份。试试“航天食品”“月背全景”“鹊桥”或“2026”，按回车打开第一项。输入“展图”可以连续看完 21 张图片。
 - 年表默认精选六个节点，展开后可以查看全部十五项，直接进入展厅章节或任务演示。
-- 点开展图查看图注和原始来源，按退出键关闭。正文和操作使用中文，资料署名和照片上的原始标识保留原貌。
+- 点开展图后，左右方向键翻页，双击缩放，放大后拖动画面，按退出键关闭。在[月背全景](https://happydayily.github.io/China-Space-Museum/#tour/5)上点“看细节”可直接放大。正文和操作使用中文，资料署名和照片上的原始标识保留原貌。
 - 在[探月过程](https://happydayily.github.io/China-Space-Museum/#hall/chang-e/change-6)里切换任务、暂停或逐步观看，复制地址就能分享选中的任务。轨迹是教学示意，图中距离和时间未按实际比例绘制。
 - 三维地球可以暂停。浏览器未启用三维加速时显示静态地球，展厅和任务仍可参观。
 
 ## 项目沿革
 
-当前版本为 **V5.1**。项目保留了早期开发过程和上一版桌面截图，可以对照阅读[历次开发复盘](docs/V1-V5_AI开发复盘.md)、[V5.0 归档](docs/screenshots/v5.0/)、[本次改版说明](docs/iterations/v5.1.md)和[开发日志](AI_DEVELOPMENT_LOG.md)。
+当前版本为 **V5.2**。项目保留了早期开发过程和桌面截图，可以对照阅读[历次开发复盘](docs/V1-V5_AI开发复盘.md)、[V5.0 归档](docs/screenshots/v5.0/)、[中文展厅改版](docs/iterations/v5.1.md)、[导览与全馆检查](docs/iterations/v5.2.md)和[开发日志](AI_DEVELOPMENT_LOG.md)。
 
 ## 技术栈
 
@@ -49,14 +50,16 @@ npm run dev
 ```bash
 npm run build
 npm run test:browser
+npm run test:visit
 npm run screenshots
 npm run preview
 ```
 
-两个检查脚本优先使用 `dist` 中的构建结果，改动源码后请先重新构建。脚本会尝试使用本机 Edge、Chrome 或 Playwright 的 Chromium，也可以通过 `REVIEW_BROWSER_PATH` 指定浏览器可执行文件。
+检查和截图脚本优先使用 `dist` 中的构建结果，改动源码后请先重新构建。脚本会尝试使用本机 Edge、Chrome 或 Playwright 的 Chromium，也可以通过 `REVIEW_BROWSER_PATH` 指定浏览器可执行文件。
 
 - `test:browser` 用六档浏览器宽度检查序厅、五座展厅和五份任务档案，并验证图像、中文正文、检索、章节跳转、返回位置和演示控制。
-- `screenshots` 以 1600 × 900 的视口重新生成 [序厅封面](docs/screenshots/review/entrance.png)、[六页长图](docs/screenshots/review/latest/)和[局部截图](docs/screenshots/review/final-check/)。
+- `test:visit` 逐站、逐图、逐步检查导览、放大与拖动、任务示意、来源、年表往返和站内地址。
+- `screenshots` 以 1600 × 900 的视口重新生成[序厅封面](docs/screenshots/review/entrance.png)、[导览截图](docs/screenshots/review/tour.png)、[六页长图](docs/screenshots/review/latest/)和[局部截图](docs/screenshots/review/final-check/)。
 - 推送到 `main` 后，[发布工作流](.github/workflows/deploy-pages.yml)会构建并部署到 GitHub Pages。
 
 ## 项目结构

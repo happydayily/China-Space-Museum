@@ -7,20 +7,20 @@ function readRoute() {
   const hall = page === 'grand-hall' && grandHalls.find(item => item.id === id)
   const mission = page === 'hall' && missions.find(item => item.id === id)
   const section = hall ? chapter : mission && chapter ? 'mission-process' : page === 'timeline' || page === 'halls' ? page : null
-  return { hall, mission, section, chapter, expanded: page === 'timeline' && id === 'all', ...history.state }
+  return { hall, mission, section, chapter, tour: page === 'tour' ? id || '1' : null, expanded: page === 'timeline' && id === 'all', ...history.state }
 }
 
 // Keep the route in the URL and the reading position in this tab's history entry.
 export function visit(hash, origin) {
   history.replaceState({ ...history.state, scroll: window.scrollY }, '')
   if (location.hash !== hash) history.pushState({ origin }, '', hash || location.pathname + location.search)
-  else history.replaceState({ origin: history.state.origin }, '')
+  else history.replaceState({ origin: history.state?.origin }, '')
   window.dispatchEvent(new Event('museum:navigate'))
 }
 
-export function chooseMissionTab(id) {
-  history.replaceState({ origin: history.state?.origin }, '', '#hall/chang-e/' + id)
-  window.dispatchEvent(new CustomEvent('museum:navigate', { detail: 'tab' }))
+export function replaceRoute(hash, keepPosition = false) {
+  history.replaceState({ origin: history.state?.origin }, '', hash)
+  window.dispatchEvent(new CustomEvent('museum:navigate', { detail: keepPosition ? 'tab' : '' }))
 }
 
 export function followLink(event, origin) {
@@ -52,6 +52,10 @@ export function RoutePosition({ route }) {
     const { hall, mission, section, scroll } = route
     const title = '中国航天发展史数字博物馆'
     document.title = hall || mission ? (hall || mission).name + ' · ' + title : title
+    if (route.tour) {
+      document.title = '八站导览 · ' + title
+      return
+    }
     const target = section && document.getElementById(section)
     if (scroll != null) {
       window.scrollTo({ top: scroll, behavior: 'instant' })

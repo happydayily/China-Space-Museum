@@ -1,3 +1,4 @@
+import ArchiveNote from './ArchiveNote'
 import { useState } from 'react'
 import RocketGallery from '../RocketGallery/RocketGallery'
 import StoryMedia from '../StoryMedia/StoryMedia'
@@ -14,6 +15,7 @@ export default function LaunchCapabilityStory({ hall, nodes, onOpenMission }) {
     <div className="story-page story-page--launch">
       <StoryTour hallId={hall.id} items={[{ id: 'story-why', label: '展厅导言' }, { id: 'launch-core', label: '运力阶梯' }, { id: 'deep-dive', label: '运力与任务' }, { id: 'story-next', label: '展望' }]} />
       <section className="story-why" id="story-why"><span className="section-kicker">展厅导言</span><p>{hall.hallWhyItMatters}</p></section>
+      <div className="launch-intro"><ArchiveNote id="space-program-begins" /></div>
       <section className="grand-story grand-story--launch" id="launch-core">
         <div className="story-heading"><span className="section-kicker">运力阶梯</span><h2>六型长征火箭，各有怎样的任务？</h2><p>运力随目标轨道而变。比较两枚火箭，先看它们把载荷送往哪里，再看能运多少。图中以箭体高度作比较，外形仅为示意。</p></div>
         <div className="launch-ladder">
@@ -36,7 +38,7 @@ export default function LaunchCapabilityStory({ hall, nodes, onOpenMission }) {
                           </g>)}
                         </svg>
                       </div>
-                    : <span>规划</span>}
+                    : <span>验证中</span>}
                 </div>
                 <h3>{name}</h3>
                 <div className="launch-step-metrics">
@@ -51,6 +53,11 @@ export default function LaunchCapabilityStory({ hall, nodes, onOpenMission }) {
             )
           })}
         </div>
+        <p className="launch-comparison">
+          同一型火箭，换个目的地能送多重？以长征五号为例，送往近地轨道的最大载荷约为 25 吨，送往地球同步转移轨道则约为 14 吨。
+          <a href="https://www.cnsa.gov.cn/n6758824/n6759008/n6759011/c6794064/content.html" target="_blank" rel="noreferrer">国家航天局 · 长征五号 ↗</a>
+          <a href="https://www.cmse.gov.cn/xwzx/202602/t20260211_57264.html" target="_blank" rel="noreferrer">长征十号低空演示验证 ↗</a>
+        </p>
         <div className="launch-capability-chain" aria-label="运载能力如何改变任务边界">
           <article><span>高度</span><strong>从箭底到箭顶</strong><p>更高的箭体并不一定能运送更重的载荷。</p></article>
           <article><span>运力</span><strong>更大载荷与更长任务</strong><p>为空间站、月球和火星留出余量。</p></article>

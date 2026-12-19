@@ -14,7 +14,7 @@
     "firstFlight": 1999,
     "height": "58.3 米",
     "payload": "近地轨道约 8.6 吨",
-    "introduction": "面向载人飞行研制的高可靠运载火箭，是神舟飞船往返太空的专用运输系统。",
+    "introduction": "这型火箭为载人飞行研制，负责把神舟飞船送入预定轨道，航天员则乘飞船返回舱回到地面。",
     "historicalImportance": "托举中国航天员进入太空，支撑载人航天工程持续实施。",
     "technicalAchievement": "建立故障检测、逃逸救生与高可靠载人发射技术体系。",
     "missions": ["神舟载人飞船", "天宫目标飞行器"]
@@ -33,7 +33,7 @@
     "name": "长征五号",
     "firstFlight": 2016,
     "height": "56.97 米",
-    "payload": "近地轨道约 25 吨",
+    "payload": "地球同步转移轨道约 14 吨",
     "introduction": "中国新一代大型运载火箭，为深空探测和大型空间基础设施提供重型运力。",
     "historicalImportance": "将嫦娥五号、嫦娥六号与天问一号送往月球和火星。",
     "technicalAchievement": "突破大直径箭体、大推力无毒无污染发动机与低温推进剂技术。",
@@ -51,12 +51,12 @@
   },
   {
     "name": "长征十号",
-    "firstFlight": "计划中",
-    "height": "规划中的载人地月运载系统",
-    "payload": "面向载人月球探测的地月转移能力（规划）",
+    "firstFlight": "尚未入轨首飞",
+    "height": "载人登月火箭",
+    "payload": "地月转移轨道（研制中）",
     "introduction": "面向载人月球探测研制的新一代运载系统，将承担航天员与月面着陆器发射。",
     "historicalImportance": "代表中国载人航天由近地空间迈向地月空间的发展方向。",
-    "technicalAchievement": "规划突破大推力并联构型、载人地月转移与重复使用相关技术。",
-    "missions": ["载人登月（规划）"]
+    "technicalAchievement": "2026 年 2 月 11 日，火箭系统完成低空演示验证，梦舟载人飞船同时完成最大动压逃逸飞行试验。",
+    "missions": ["低空演示验证", "载人登月（规划）"]
   }
 ]

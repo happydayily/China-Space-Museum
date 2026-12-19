@@ -40,7 +40,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .search-panel input { flex: 1; min-width: 0; font: inherit; border: 1px solid #989286; border-radius: 0; padding: 10px; }
 .search-panel p { font-size: 15px; color: #506273; }
 .search-panel ul { list-style: none; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; }
-.search-panel li a {
+.search-panel li :is(a,button) {
+  width: 100%;
+  text-align: left;
   display: grid;
   grid-template-columns: 5em 1fr auto 20px;
   align-items: baseline;
@@ -50,7 +52,7 @@ body:has(dialog[open]) { overflow: hidden; }
   color: inherit;
   border-top: 1px solid #d6d3ca;
 }
-.search-panel li a:is(:hover, :focus-visible) { background: #efeae1; outline-offset: -3px; }
+.search-panel li :is(a,button):is(:hover, :focus-visible) { background: #efeae1; outline-offset: -3px; }
 .search-panel strong { font-weight: 500; }
 .search-panel li span, .search-panel li b { font-size: 15px; color: #8c5722; }
 .search-panel small { color: var(--museum-ink-soft); font-size: 14px; }

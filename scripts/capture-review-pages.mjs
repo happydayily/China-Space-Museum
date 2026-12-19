@@ -137,6 +137,11 @@ async function main() {
         height: heroBox.height - 48,
       })
       await capturePartial(page, '首页五条主线', '.development-lines', join(finalCheckDirectory, finalCheckFiles[1]))
+      await page.goto(baseUrl + '/#tour/3')
+      const tour = page.getByRole('dialog', { name: '八站导览' })
+      await tour.locator('img').evaluate(image => image.decode())
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: join(projectRoot, 'docs', 'screenshots', 'review', 'tour.png') })
     } finally {
       await page.close()
     }
