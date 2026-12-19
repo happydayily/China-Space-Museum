@@ -1,22 +1,11 @@
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openBrowser, openMuseum, waitForExhibits } from './review-browser.mjs'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const outputDirectory = join(projectRoot, 'docs', 'screenshots', 'review', 'latest')
-const finalCheckDirectory = join(projectRoot, 'docs', 'screenshots', 'review', 'final-check')
 const port = Number(process.env.REVIEW_SCREENSHOT_PORT || 4173)
 let baseUrl
-const outputFiles = [
-  '01-home.png',
-  '02-launch.png',
-  '03-satellite.png',
-  '04-human.png',
-  '05-lunar.png',
-  '06-planetary.png',
-]
-const finalCheckFiles = ['01-hero-orbit.png', '02-home-timeline.png']
 const viewport = { width: 1600, height: 900 }
 
 function readJson(fileName) {
@@ -78,89 +67,41 @@ async function capturePage(page, name, route, outputPath) {
   }
 }
 
-async function capturePartial(page, name, selector, outputPath, clip = null) {
-  const target = page.locator(selector)
-  if (!clip) await target.scrollIntoViewIfNeeded()
-  if (clip) {
-    await page.screenshot({ path: outputPath, clip, type: 'png' })
-  } else {
-    await target.screenshot({ path: outputPath, type: 'png' })
-  }
-  const size = statSync(outputPath).size
-  if (!size) throw new Error('局部截图文件大小为 0。')
-  console.log(`✓ ${name} -> ${outputPath} (${size} bytes)`)
-}
-
 async function main() {
-  mkdirSync(outputDirectory, { recursive: true })
-  mkdirSync(finalCheckDirectory, { recursive: true })
-
-  const grandHalls = readJson('grandHalls.json').sort((a, b) => String(a.index).localeCompare(String(b.index), 'zh-CN'))
-  if (grandHalls.length !== 5) throw new Error(`grandHalls.json 当前读取到 ${grandHalls.length} 个展厅，预期 5 个。`)
-
+  const halls = readJson('grandHalls.json')
+  const missions = readJson('halls.json')
   const pages = [
-    ['首页', '/', '01-home.png'],
-    ...grandHalls.map((hall, index) => [hall.name, `/#grand-hall/${encodeURIComponent(hall.id)}`, outputFiles[index + 1]]),
+    ['序厅', '/', 'home'],
+    ...halls.map(hall => [hall.name, '/#grand-hall/' + hall.id, hall.id]),
+    ...missions.map(hall => [hall.name, '/#hall/' + hall.id, hall.id]),
   ]
   const server = await openMuseum(port)
   baseUrl = server.url.replace(/\/$/, '')
-  const failures = []
   let browser
-
   try {
     browser = await openBrowser()
-    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
-    try {
-      for (const [name, route, fileName] of pages) {
-        try {
-          await capturePage(page, name, route, join(outputDirectory, fileName))
-        } catch (error) {
-          failures.push(`1600×900 · ${name}: ${error.message}`)
-          console.error(`✗ 1600×900 · ${name}: ${error.message}`)
-        }
+    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+    for (const [title, route, name] of pages) {
+      await capturePage(page, title, route, join(projectRoot, 'tmp', 'review', name + '.png'))
+      if (name === 'home') {
+        await page.waitForFunction(() => !document.querySelector('.scene-caption button') || document.querySelector('.earth-disc canvas'))
+        const hero = await page.locator('.museum-hero').boundingBox()
+        await page.screenshot({
+          path: join(projectRoot, 'docs', 'images', 'entrance.png'),
+          clip: { x: 0, y: 0, width: viewport.width, height: hero.y + hero.height },
+        })
       }
-
-      await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' })
-      await waitForExhibits(page)
-      await page.waitForLoadState('networkidle')
-      await page.waitForFunction(() => !document.querySelector('.scene-caption button') || document.querySelector('.earth-disc canvas'))
-      const heroBox = await page.locator('.museum-hero').boundingBox()
-      if (!heroBox) throw new Error('找不到序厅，无法生成局部截图。')
-      await page.screenshot({
-        path: join(projectRoot, 'docs', 'screenshots', 'review', 'entrance.png'),
-        clip: { x: 0, y: 0, width: viewport.width, height: heroBox.y + heroBox.height },
-      })
-      await capturePartial(page, '首页 Hero 轨道', '.museum-hero', join(finalCheckDirectory, finalCheckFiles[0]), {
-        x: heroBox.x + heroBox.width * .5,
-        y: heroBox.y + 24,
-        width: heroBox.width * .5,
-        height: heroBox.height - 48,
-      })
-      await capturePartial(page, '首页五条主线', '.development-lines', join(finalCheckDirectory, finalCheckFiles[1]))
-      await page.goto(baseUrl + '/#tour/3')
-      const tour = page.getByRole('dialog', { name: '八站导览' })
-      await tour.locator('img').evaluate(image => image.decode())
-      await page.evaluate(() => document.fonts.ready)
-      await page.screenshot({ path: join(projectRoot, 'docs', 'screenshots', 'review', 'tour.png') })
-    } finally {
-      await page.close()
     }
+    await page.goto(baseUrl + '/#tour/3')
+    const tour = page.getByRole('dialog', { name: '八站导览' })
+    await tour.locator('img').evaluate(image => image.decode())
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: join(projectRoot, 'docs', 'images', 'tour.png') })
+    console.log('已更新两张项目预览图。' + pages.length + ' 张页面长图已保存到 tmp/review。')
   } finally {
     await browser?.close()
     await server.close()
   }
-
-  const missing = [...outputFiles.map((fileName) => join(outputDirectory, fileName)), ...finalCheckFiles.map((fileName) => join(finalCheckDirectory, fileName))]
-    .filter((filePath) => !existsSync(filePath) || statSync(filePath).size === 0)
-  if (missing.length || failures.length) {
-    if (missing.length) console.error(`缺少 1600×900 截图：${missing.join('、')}`)
-    process.exitCode = 1
-    return
-  }
-  console.log(`自动验收截图完成：PC 1600×900 共 ${outputFiles.length} 张 fullPage PNG。`)
 }
 
-main().catch((error) => {
-  console.error(`截图流程失败：${error.message}`)
-  process.exitCode = 1
-})
+await main()

@@ -39,7 +39,7 @@ function Home({ expanded, tour, origin }) {
         <div className="museum-hero-copy">
           <p className="eyebrow">1956 — 2026</p>
           <h1>中国航天发展史</h1>
-          <p>从东方红一号的第一声信号，<br />到天问二号在小行星上留下的印记。</p>
+          <p>从东方红一号传回的乐曲，<br />到天问二号采集的小行星样品。</p>
           <div className="hero-links">
             <a className="primary-button" href="#halls" onClick={e => followLink(e)}>自由参观 <span aria-hidden="true">↓</span></a>
             <a href="#tour/1" onClick={e => followLink(e, 'entrance')}>八站导览 <span aria-hidden="true">→</span></a>
@@ -58,15 +58,15 @@ function Home({ expanded, tour, origin }) {
           <h2 id="prologue-heading">中国航天，<br />一步步走得更远。</h2>
         </div>
         <div className="prologue-register">
-          <article><time>1956</time><h3>建立国家体系</h3><p>从总体设计、试验到组织协同，航天事业开始拥有自己的起点。</p></article>
+          <article><time>1956</time><h3>中国航天起步</h3><p>国防部第五研究院在北京成立，钱学森担任院长。</p></article>
           <article><time>1970</time><h3>进入地球轨道</h3><p>长征一号将东方红一号送入轨道，中国有了第一颗人造地球卫星。</p></article>
-          <article><time>2003</time><h3>把人送入太空</h3><p>神舟五号把火箭、飞船、测控、生命保障和安全返回连成闭环。</p></article>
+          <article><time>2003</time><h3>把人送入太空</h3><p>杨利伟乘神舟五号绕地球飞了十四圈，第二天在内蒙古着陆。</p></article>
           <article><time>2024</time><h3>从月背带回样品</h3><p>嫦娥六号首次把月球背面的样品带回地球。</p></article>
         </div>
       </section>
 
       <Timeline expanded={expanded} />
-      <TechTree compact />
+      <TechTree />
       <footer className="footer">
         <span>中国航天发展史数字博物馆</span>
         <a href="https://happydayily.github.io/China-Space-Museum/" target="_blank" rel="noreferrer">在线展馆 ↗</a>

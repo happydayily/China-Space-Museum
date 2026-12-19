@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { openBrowser, openMuseum, waitForExhibits } from './review-browser.mjs'
 
 const read = name => JSON.parse(readFileSync('src/data/' + name + '.json', 'utf8'))
@@ -18,10 +18,22 @@ const routes = [
 
 function checkCollection() {
   assert.equal(new Set(assets.map(a => a.id)).size, assets.length, '展品编号重复')
-  for (const asset of assets.filter(a => a.localPath)) {
+  assert.equal(new Set(sources.map(record => record.id)).size, sources.length, '来源编号重复')
+  const photos = assets.filter(a => a.localPath)
+  const paths = new Set(photos.map(a => a.localPath))
+  assert.equal(paths.size, photos.length, '同一图片被登记了多次')
+  // The scenic Earth texture has its own credit and is not a gallery item.
+  const earth = sources.find(record => record.id === 'earth-viirs-2015')
+  assert.ok(earth?.source_url && earth.filename, '序厅地球底图缺少来源')
+  paths.add('images/' + earth.filename)
+  const files = readdirSync('src/assets/images', { recursive: true })
+    .filter(path => /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(path))
+    .map(path => 'images/' + path.replaceAll('\\', '/'))
+  assert.deepEqual(new Set(files), paths, '图片目录与登记表不一致，请检查遗漏或多余的文件')
+  for (const asset of photos) {
     assert.ok(existsSync('src/assets/' + asset.localPath), asset.localPath)
     const filename = asset.localPath.split('/').pop()
-    const source = sources.find(item => item.id === asset.id) || sources.find(item => item.filename === filename)
+    const source = sources.find(item => item.id === asset.id)
     assert.ok(source?.source_url, '缺少图片来源 ' + asset.name)
     assert.equal(source.filename, filename, '来源与展图文件不符 ' + asset.name)
     if (source.source_url.includes('commons.wikimedia.org')) assert.ok(source.attribution, asset.name + ' 缺少署名')

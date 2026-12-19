@@ -25,7 +25,7 @@ export default function HallPage({ hall, origin, chapter }) {
       </nav>
       <footer className="footer">
         <span>中国航天发展史数字博物馆</span>
-        <span>{hall.name} · 数字展陈</span>
+        <span>{hall.name} · 任务档案</span>
       </footer>
     </div>
   )

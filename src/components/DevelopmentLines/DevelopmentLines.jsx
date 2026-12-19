@@ -40,7 +40,7 @@ export default function DevelopmentLines({ onEnter }) {
 
   return (
     <section className="development-lines" id="development-lines">
-      <div className="section-heading"><span className="section-kicker">主题展厅 · 01 — 05</span><h2>从五条主线走进中国航天</h2><p>选择一条主线，从发射场出发，或直接前往月球和深空。</p></div>
+      <div className="section-heading"><span className="section-kicker">主题展厅 · 01 — 05</span><h2>你想从哪儿开始？</h2><p>可以从发射场出发，也可以直接去看月球背面，或到火星上找找祝融号。</p></div>
       <nav className="hall-directory" aria-label="五座主题展厅">
         {developmentLines.map(line => (
           <a key={line.id} href={'#grand-hall/' + line.grandHallId}

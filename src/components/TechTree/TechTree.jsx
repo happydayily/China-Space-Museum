@@ -1,19 +1,31 @@
 const branches = [
-  ['运载', '把航天器送往不同轨道', '连接五条发展主线'],
-  ['测控', '让任务跨越距离可靠运行', '支撑载人、探月与行星际'],
-  ['导航', '提供定位、授时与协同', '让卫星应用进入日常生活'],
-  ['材料与制造', '支撑更轻、更强、更耐久', '把设计变成可工作的航天器'],
-  ['空间科学', '把在轨与深空变成实验室', '把工程能力转化为科学问题'],
+  ['运载', '怎样把卫星送进轨道？', '火箭加速，让卫星在合适的高度达到入轨速度。'],
+  ['测控', '飞远了，怎么联系？', '地面站跟踪航天器，接收数据，发送指令。'],
+  ['导航', '手机怎么知道我在哪儿？', '手机接收多颗卫星的信号，算出自己的位置。'],
+  ['材料与制造', '返回舱怎样隔热？', '舱体外层的防热材料帮助抵御再入时的高温。'],
+  ['空间科学', '为什么把实验搬到太空？', '在微重力环境中，可以观察液体怎样流动。'],
 ]
 
-export default function TechTree({ compact = false }) {
-  return <section className={`tech-section ${compact ? 'tech-section--compact' : ''}`}>
-    <div className="section-heading"><span className="section-kicker">共同技术底座 · 五大方向</span><h2>{compact ? '一项能力，支撑多条主线。' : '技术发展树'}</h2><p>{compact ? '从一次发射到一次远航，五个技术方向贯穿其中。' : '每一项突破，都是下一次远征的起点。'}</p></div>
-    <div className="tech-tree" aria-label="共同技术底座五个方向">
-      {branches.map(([branch, summary, relation], i) => <div className="tech-branch" key={branch}>
-        <span className="branch-node">0{i + 1}</span>
-        <div><h3>{branch}</h3><p>{summary}</p><small className="branch-relation">{relation}</small></div>
-      </div>)}
-    </div>
-  </section>
+export default function TechTree() {
+  return (
+    <section className="tech-section tech-section--compact">
+      <div className="section-heading">
+        <span className="section-kicker">航天小问答</span>
+        <h2>一趟太空之旅，五个小问题</h2>
+        <p>从发射场到空间站，有些技术也用在你手里的手机上。</p>
+      </div>
+      <div className="tech-tree">
+        {branches.map(([branch, question, answer], i) => (
+          <div className="tech-branch" key={branch}>
+            <span className="branch-node">0{i + 1}</span>
+            <div>
+              <h3>{branch}</h3>
+              <p>{question}</p>
+              <small className="branch-relation">{answer}</small>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }

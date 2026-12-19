@@ -169,6 +169,8 @@
 .hall-page .image-viewer-trigger img { object-fit: contain; }
 .hall-page .image-viewer-trigger { background: #091625; }
 .hall-page .image-viewer-trigger::before { content: none; }
+.mission-hall .technical-archive h2 { font-size: clamp(25px, 2.2vw, 34px); line-height: 1.5; text-wrap: balance; }
+.mission-hall .mission-hall-intro span { letter-spacing: .04em; line-height: 1.65; }
 .stage-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 1420px; margin: 0 auto 16px; scroll-margin-top: 12px; font-size: 16px; }
 .stage-controls small { color: #afc2d8; margin-left: auto; font-size: 14px; }
 .lunar-relay { scroll-margin-top: 76px; }

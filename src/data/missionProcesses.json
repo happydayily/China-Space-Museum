@@ -2,7 +2,7 @@
   {
     "id": "origin-one",
     "layout": "historical",
-    "title": "历史任务流程",
+    "title": "从点火到传回乐曲",
     "kicker": "中国第一次把自己的卫星送入太空",
     "description": "从酒泉点火升空，到地面收到《东方红》乐曲，追溯中国第一颗人造卫星的飞行。",
     "stages": [
@@ -38,7 +38,7 @@
     "layout": "lunar",
     "title": "探月过程",
     "kicker": "从绕月、落月到采样返回",
-    "description": "选择不同嫦娥任务，比较中国探月工程从绕、落到回的能力演进。",
+    "description": "试着切换嫦娥五号和六号。它们都带回了月壤，你能看出各自落在月球的哪一面吗？",
     "defaultMission": "change-6",
     "missions": [
       {
@@ -105,7 +105,7 @@
     "layout": "mars",
     "title": "火星探测过程",
     "kicker": "一次任务完成环绕、着陆与巡视",
-    "description": "以“奔火、落火、巡火”三章解释天问一号的行星际飞行、火星着陆和长期探测。",
+    "description": "跟着天问一号抵达火星，看着陆巡视器怎样减速，再跟着祝融号驶下着陆平台。",
     "chapters": [
       {
         "id": "cruise",
@@ -145,7 +145,7 @@
     "layout": "stationAssembly",
     "title": "空间站建造过程",
     "kicker": "三舱逐步形成空间站基本构型",
-    "description": "通过舱段组装和转位变化理解中国空间站如何从天和核心舱发展为国家太空实验室。",
+    "description": "问天和梦天先后停靠在天和核心舱的前端。留意它们怎样转到两侧，拼成一个“丁”字。",
     "stages": [
       { "id": "tianhe", "title": "天和核心舱发射", "description": "天和核心舱入轨，中国空间站在轨建造全面展开。", "formation": "tianhe" },
       { "id": "wentian-dock", "title": "问天实验舱发射并对接", "description": "问天实验舱对接天和核心舱前向端口。", "formation": "wentian-front" },

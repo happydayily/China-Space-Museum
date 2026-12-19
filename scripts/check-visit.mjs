@@ -51,7 +51,7 @@ async function inspectGallery(page, title) {
     await dialog.locator('img').evaluate(img => img.decode())
     assert.equal(await dialog.locator('h2').innerText(), info.name)
     assert.equal(await dialog.locator('img').getAttribute('src'), await trigger.locator('img').getAttribute('src'))
-    const source = sources.find(record => record.id === id) || sources.find(record => record.filename === info.localPath.split('/').pop())
+    const source = sources.find(record => record.id === id)
     assert.equal(await dialog.locator('a').first().getAttribute('href'), source.source_url)
     await measure(page, title + ' / ' + info.name)
     if (ids.length > 1) {

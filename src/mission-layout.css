@@ -162,7 +162,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid #75e6c3; outline-offs
 .exhibition-card-copy em { margin-top: 14px; color: #d2dfef; font-size: 11px; font-style: normal; line-height: 1.5; }
 .exhibition-card-enter { position: absolute; z-index: 2; right: 18px; bottom: 18px; color: #8299b7; font: 8px 'DM Mono'; letter-spacing: .1em; }
 
-/* Scroll narrative */
+/* 滚动叙事 */
 .narrative-timeline {
   padding: 125px 8vw 80px;
   background:
@@ -209,7 +209,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid #75e6c3; outline-offs
 .timeline-chapter-copy dd { margin: 7px 0 0; color: #b1c3d9; font-size: 12px; line-height: 1.65; }
 .timeline-chapter-media { min-width: 0; }
 
-/* Interactive image object */
+/* 展图与大图查看器 */
 .image-viewer { position: relative; margin: 0; min-width: 0; }
 .image-viewer-trigger { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 1px solid var(--museum-line); background: #071327; cursor: zoom-in; }
 .image-viewer-trigger::before { content: ''; position: absolute; z-index: 2; inset: 0; box-shadow: inset 0 0 80px rgba(3, 9, 20, .25); pointer-events: none; }
@@ -269,7 +269,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid #75e6c3; outline-offs
 .lightbox-meta dd { margin: 7px 0 0; color: #b6c8dd; font-size: 11px; line-height: 1.6; }
 .lightbox-meta a { color: #ffb15c; font: 10px 'DM Mono'; text-decoration: none; }
 
-/* Hall page */
+/* 任务档案 */
 .hall-page {
   min-height: 100vh;
   overflow: hidden;
@@ -306,7 +306,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid #75e6c3; outline-offs
 .secondary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 55px; }
 .secondary-empty { grid-column: 1 / -1; min-height: 250px; }
 
-/* Three trajectory */
+/* 飞行轨迹 */
 .trajectory-panel { padding: 110px 7vw 130px; background: #040914; }
 .trajectory-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
 .trajectory-heading h2 { margin: 17px 0 0; font-size: clamp(42px, 6vw, 78px); font-weight: 500; letter-spacing: -.06em; }
@@ -369,7 +369,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid #75e6c3; outline-offs
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* V4.1 展陈可读性与图像主导布局 */
+/* 图片与正文排版 */
 body { font-size: 18px; line-height: 1.7; }
 .eyebrow, .section-kicker { font-size: 16px; line-height: 1.55; letter-spacing: .12em; }
 .brand { font-size: 16px; }
@@ -477,7 +477,7 @@ body { font-size: 18px; line-height: 1.7; }
   .image-viewer--card .image-viewer-trigger { height: 330px; }
 }
 
-/* V4.2 数字博物馆展陈精修 */
+/* 展项层级 */
 body { font-size: 20px; }
 .museum-shell p, .hall-page p { font-size: 20px; line-height: 1.8; }
 .image-viewer figcaption small,
@@ -554,7 +554,7 @@ body { font-size: 20px; }
   .technical-archive { padding: 34px 0; border-left: 0; border-top: 1px solid var(--museum-line); }
 }
 
-/* V4.3 航天影像与中文展陈身份 */
+/* 图注与署名 */
 .image-viewer figcaption p { grid-column: 1 / -1; margin: 2px 0 0; color: #a9bdd4; font-size: 18px; line-height: 1.65; }
 .image-viewer figcaption small { grid-column: 1 / -1; }
 .image-viewer figcaption span { text-transform: none; }
