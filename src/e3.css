@@ -1061,7 +1061,7 @@ button:focus-visible, a:focus-visible { outline-color: var(--museum-bronze); }
   .network-years text,
   .network-node text { font-size: 18px !important; }
   .network-node text { transform: translateX(var(--label-offset-x, 0px)) translateY(var(--label-offset-y, 0px)); }
-  .network-node--tier-1 text { --label-offset-y: 8px; }
+  .network-node--tier-1 text { --label-offset-y: 0px; }
   .network-node--tier-2 text { --label-offset-y: 38px; }
   .network-lane-label { font-size: 18px; }
   .development-network-hint { font-size: 16px; line-height: 1.7; }

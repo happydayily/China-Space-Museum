@@ -4,7 +4,7 @@
     "layout": "historical",
     "title": "历史任务流程",
     "kicker": "中国第一次把自己的卫星送入太空",
-    "description": "用四个真实历史阶段说明东方红一号任务，不再模拟没有解释价值的飞行弧线。",
+    "description": "从酒泉点火升空，到地面收到《东方红》乐曲，追溯中国第一颗人造卫星的飞行。",
     "stages": [
       { "id": "launch", "title": "长征一号发射", "description": "1970年4月24日，长征一号运载火箭在酒泉卫星发射中心点火升空。" },
       { "id": "orbit", "title": "卫星进入预定轨道", "description": "火箭将东方红一号准确送入预定椭圆轨道，中国由此具备独立发射人造卫星的能力。" },
@@ -17,14 +17,14 @@
     "layout": "crewedOrbit",
     "title": "飞行过程",
     "kicker": "中国首次载人航天飞行",
-    "description": "近地轨道绕飞与返回过程逐阶段点亮，突出神舟五号独有的飞行时间和绕地圈数。",
+    "description": "从酒泉起飞，绕地球飞行十四圈，杨利伟最终在内蒙古安全着陆。",
     "stats": [
       { "label": "飞行时间", "value": "21小时23分" },
       { "label": "绕地飞行", "value": "14圈" },
       { "label": "飞行日期", "value": "2003年10月15—16日" }
     ],
     "stages": [
-      { "id": "jiuquan", "title": "酒泉发射", "description": "长征二号F运载火箭托举神舟五号发射升空。" },
+      { "id": "jiuquan", "title": "酒泉发射", "description": "长征二号载人型运载火箭托举神舟五号发射升空。" },
       { "id": "separation", "title": "船箭分离并进入近地轨道", "description": "飞船与火箭分离，进入近地椭圆轨道，随后变轨至约343千米圆轨道。" },
       { "id": "in-orbit", "title": "杨利伟在轨飞行", "description": "杨利伟完成状态监视、天地通话与在轨生活等任务。" },
       { "id": "fourteen-orbits", "title": "绕地飞行14圈", "description": "飞船在轨自主运行14圈，持续接受天地测控支持。" },
@@ -144,16 +144,16 @@
     "id": "tiangong",
     "layout": "stationAssembly",
     "title": "空间站建造过程",
-    "kicker": "三舱逐步形成T字基本构型",
+    "kicker": "三舱逐步形成空间站基本构型",
     "description": "通过舱段组装和转位变化理解中国空间站如何从天和核心舱发展为国家太空实验室。",
     "stages": [
       { "id": "tianhe", "title": "天和核心舱发射", "description": "天和核心舱入轨，中国空间站在轨建造全面展开。", "formation": "tianhe" },
       { "id": "wentian-dock", "title": "问天实验舱发射并对接", "description": "问天实验舱对接天和核心舱前向端口。", "formation": "wentian-front" },
       { "id": "wentian-shift", "title": "问天转位", "description": "问天实验舱与前向端口分离并实施平面转位。", "formation": "wentian-shifting" },
-      { "id": "l-shape", "title": "两舱形成L字构型", "description": "问天对接侧向端口，组合体由一字构型变为L字构型。", "formation": "l-shape" },
+      { "id": "l-shape", "title": "两舱形成直角构型", "description": "问天对接侧向端口，组合体由一字构型变为直角构型。", "formation": "l-shape" },
       { "id": "mengtian-dock", "title": "梦天实验舱发射并对接", "description": "梦天实验舱对接天和核心舱前向端口。", "formation": "mengtian-front" },
       { "id": "mengtian-shift", "title": "梦天转位", "description": "梦天实验舱分离并转向另一侧永久停泊口。", "formation": "mengtian-shifting" },
-      { "id": "t-shape", "title": "三舱形成T字基本构型", "description": "问天与梦天分列天和两侧，中国空间站在轨组装完成。", "formation": "t-shape" },
+      { "id": "t-shape", "title": "三舱形成基本构型", "description": "问天与梦天分列天和两侧，中国空间站在轨组装完成。", "formation": "t-shape" },
       { "id": "operation", "title": "进入长期在轨运营", "description": "三舱协同运行，支持航天员长期驻留和空间科学实验。", "formation": "operation" }
     ]
   }

@@ -1,5 +1,19 @@
 [
   {
+    "id": "media-lunar-change4-descent",
+    "title": "嫦娥四号月背降落实拍",
+    "type": "官方视频",
+    "source": "国家航天局",
+    "url": "https://www.cnsa.gov.cn/n6758823/n6758844/n6760026/n6760027/c6805179/content.html",
+    "description": "从下降相机的视角看嫦娥四号如何接近月面。",
+    "year": 2019,
+    "mediaType": "official-video",
+    "usageStatus": "link-only",
+    "hallId": "to-the-moon",
+    "relatedNodeId": "lunar-2018-change-4",
+    "mission": "chang-e"
+  },
+  {
     "id": "media-dongfanghong-50",
     "mission": "origin-one",
     "title": "寻找东方红：东方红一号成功发射50周年",
@@ -56,7 +70,7 @@
   {
     "id": "media-wentian-relocation",
     "mission": "tiangong",
-    "title": "天宫TV：问天舱转位全回顾",
+    "title": "问天实验舱转位全过程",
     "type": "官方视频",
     "source": "中国载人航天工程官网",
     "url": "https://www.cmse.gov.cn/dmt/tgtv/202211/t20221103_51242.html",
@@ -69,16 +83,16 @@
     "type": "官方图集",
     "source": "中国载人航天工程官网",
     "url": "https://www.cmse.gov.cn/xwzx/202211/t20221107_51363.html",
-    "description": "展示空间站从单舱、两舱到三舱T字基本构型的历次变化。"
+    "description": "展示空间站从单舱、两舱到三舱丁字基本构型的历次变化。"
   },
   {
     "id": "media-mengtian-relocation",
     "mission": "tiangong",
-    "title": "梦天实验舱转位与T字构型组装完成",
+    "title": "梦天实验舱转位与丁字构型组装完成",
     "type": "官方回顾",
     "source": "中国载人航天工程官网",
     "url": "https://www.cmse.gov.cn/xwzx/202211/t20221103_51224.html",
-    "description": "记录梦天实验舱完成转位、中国空间站T字基本构型在轨组装完成。"
+    "description": "记录梦天实验舱完成转位、中国空间站丁字基本构型在轨组装完成。"
   },
   {
     "id": "media-access-long-march-5-launch",
@@ -123,7 +137,7 @@
     "sourceUrl": "https://www.cmse.gov.cn/dmt/dhhsp/index_8.html",
     "sourceName": "中国载人航天工程官网",
     "sourceTitle": "中国载人航天官方网站视频集",
-    "description": "官方视频栏目入口，持续收录天宫TV、出舱活动和空间站任务影像。",
+    "description": "中国载人航天工程官方网站收录了天宫视频、出舱活动和空间站任务影像。",
     "year": 2024,
     "mediaType": "official-video",
     "licenseNote": "仅跳转官方来源页，不嵌入播放器、不下载视频。",

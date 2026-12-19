@@ -1,12 +1,13 @@
 {
   "name": "china-space-museum",
   "private": true,
-  "version": "0.1.0",
+  "version": "5.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test:browser": "node scripts/check-museum.mjs",
     "screenshots": "node scripts/capture-review-pages.mjs"
   },
   "dependencies": {

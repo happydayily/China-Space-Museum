@@ -1,67 +1,32 @@
-# 中国航天发展史数字博物馆 · China Space Museum
+# 中国航天发展史数字博物馆
 
-中国航天发展可视化 × 交互式数字博物馆 × AI/Codex 协作开发全过程
+[**在线参观**](https://happydayily.github.io/China-Space-Museum/)　·　[历史年表](https://happydayily.github.io/China-Space-Museum/#timeline/all)　·　[展厅长图](docs/screenshots/review/latest/)　·　[更新记录](CHANGELOG.md)
 
-本项目从一条简单的中国航天时间轴出发，经过 V1 → V5 持续迭代，逐步发展为包含五大发展主线、五座主题展厅、真实任务影像、来源登记、自动 QA、本地一键启动和 GitHub Pages 在线发布体系的数字博物馆。项目以中文展陈为主，技术目录、变量和 API 保持原有英文命名。
+[![中国航天发展史数字博物馆序厅](docs/screenshots/review/entrance.png)](https://happydayily.github.io/China-Space-Museum/)
 
-## 当前版本
+从一条中国航天时间轴开始，这个项目逐渐长成了五座可以自由参观的中文展厅。你可以从一张历史报纸出发，认识东方红一号。也可以直接去看月背全景，跟着嫦娥六号走完采样返回的旅程。
 
-V5.0，已完成五厅策展去模板化与正式版桌面视觉收口；当前仍只维护并验收 `1600×900` 桌面端，不修改移动端和平板端。
+## 选一座展厅
 
-## 重要入口
+| 展厅 | 可以探索的问题 |
+| --- | --- |
+| [进入太空](https://happydayily.github.io/China-Space-Museum/#grand-hall/access-to-space) | 同一枚火箭飞向不同轨道，能送多重的载荷？ |
+| [天基中国](https://happydayily.github.io/China-Space-Museum/#grand-hall/space-based-china) | 天气预报、导航和遥感影像从哪里来？ |
+| [人在太空](https://happydayily.github.io/China-Space-Museum/#grand-hall/humans-in-space) | 从一天到半年，航天员如何在轨道上生活？ |
+| [奔向月球](https://happydayily.github.io/China-Space-Museum/#grand-hall/to-the-moon) | 月背看不到地球，如何发回第一张全景照片？ |
+| [走向行星](https://happydayily.github.io/China-Space-Museum/#grand-hall/toward-planets) | 探测器怎样在火星着陆，又怎样接近旋转的小行星？ |
 
-- 🌐 [在线参观](https://happydayily.github.io/China-Space-Museum/)
-- 📖 [V1 → V5 完整开发复盘](docs/V1-V5_AI开发复盘.md)
-- 🖼 [V5.0 正式版截图](docs/screenshots/v5.0/)
-- 🤖 [AI / Codex 开发记录](AI_DEVELOPMENT_LOG.md)
-- 📝 [CHANGELOG](CHANGELOG.md)
-- 💬 [Prompt 档案](docs/prompts/README.md)
+## 如何参观
 
-在线版与本地版使用同一套页面内容。需要在开发电脑启动本地展馆时，可双击根目录的 `中国航天博物馆启动器.cmd`；它会检查本地环境、调用 `npm.cmd run dev` 启动 Vite 服务并自动打开 Microsoft Edge。
+- 用“全馆检索”输入展厅、任务或年份。试试“神舟五号”“嫦娥一号”或“2026”，按回车打开第一项。
+- 年表默认精选六个节点，展开后可以查看全部十五项，直接进入展厅章节或任务演示。
+- 点开展图查看图注和原始来源，按退出键关闭。正文和操作使用中文，资料署名和照片上的原始标识保留原貌。
+- 在[探月过程](https://happydayily.github.io/China-Space-Museum/#hall/chang-e/change-6)里切换任务、暂停或逐步观看，复制地址就能分享选中的任务。轨迹是教学示意，图中距离和时间未按实际比例绘制。
+- 三维地球可以暂停。浏览器未启用三维加速时显示静态地球，展厅和任务仍可参观。
 
-## 在线参观
+## 项目沿革
 
-[打开中国航天数字博物馆](https://happydayily.github.io/China-Space-Museum/)
-
-正式版主要验收 1600×900 PC 桌面端；移动端和平板端不属于 V5.0 的正式支持范围。
-
-## 从 V1 到 V5
-
-```text
-时间轴
-  → 航天视觉网页
-  → 数据和数字资产系统
-  → 五大主题数字展厅
-  → 策展去模板化
-  → 来源与事实核验
-  → 自动截图 / QA
-  → Git / Tag / Pages
-  → V5.0
-```
-
-完整背景、失败记录、版本演化和 Human × ChatGPT × Codex 分工，见 [V1 → V5 完整开发复盘](docs/V1-V5_AI开发复盘.md)。
-
-## 当前能力
-
-- 星空背景与三维地球视觉场景
-- 中国航天历史时间线
-- 中国航天五大发展主线：进入太空、天基中国、人在太空、奔向月球、走向行星
-- 五大主题展厅与 `#/grand-hall/:grandHallId` 路由
-- 五个独立 GrandHall Story，分别呈现运力、卫星应用、载人航天、探月和行星探测
-- 航天任务影像与展品卡片
-- 长征系列运载火箭谱系
-- 航天技术发展树
-- 五种差异化航天任务过程：历史流程、载人绕飞、探月、火星探测和空间站建造
-- 中国航天官方任务回顾、视频和图集入口
-- 官方媒体与开放许可素材来源记录；任务级 `whyItMatters` 与展厅级 `hallWhyItMatters` 分层
-- 深浅交替的数字博物馆视觉基底
-- 五厅轻量本厅导览与“数字博物馆第二层”重点展项深入层
-- 统一 1600×900 视口的六页 PC 自动验收截图
-- 五厅差异化 Deep Dive 展陈布局、章节状态和键盘可用的展项参数展开
-- 五厅专属 Deep Dive 标题与叙事入口；来源卡默认只显示机构、年份和来源详情入口，完整授权登记按需展开
-- 首页关键时刻历史展墙、卫星“问题—结果—证据”链、月背工程支路和低噪声行星工程链
-- RC4 最终来源登记收口：link-only 资料保留完整授权说明，避免在普通阅读层重复显示许可文本
-- 图片素材登记、来源记录和质量评估数据
+当前版本为 **V5.1**。项目保留了早期开发过程和上一版桌面截图，可以对照阅读[历次开发复盘](docs/V1-V5_AI开发复盘.md)、[V5.0 归档](docs/screenshots/v5.0/)、[本次改版说明](docs/iterations/v5.1.md)和[开发日志](AI_DEVELOPMENT_LOG.md)。
 
 ## 技术栈
 
@@ -72,30 +37,27 @@ V5.0，已完成五厅策展去模板化与正式版桌面视觉收口；当前�
 
 ## 本地运行
 
+Windows 下可以双击 `中国航天博物馆启动器.cmd`。也可以在项目根目录安装依赖并启动开发服务。
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-构建生产版本：
+打开终端显示的地址，保留路径 `/China-Space-Museum/`。生产构建、自动检查和本地预览命令如下。
 
 ```bash
 npm run build
-```
-
-预览生产构建：
-
-```bash
+npm run test:browser
+npm run screenshots
 npm run preview
 ```
 
-生成六张 PC 最新长页面验收截图：
+两个检查脚本优先使用 `dist` 中的构建结果，改动源码后请先重新构建。脚本会尝试使用本机 Edge、Chrome 或 Playwright 的 Chromium，也可以通过 `REVIEW_BROWSER_PATH` 指定浏览器可执行文件。
 
-```bash
-npm run screenshots
-```
-
-PC 最新验收截图只输出到 `docs/screenshots/review/latest/`，固定为 `01-home.png` 至 `06-planetary.png`；`docs/screenshots/v5.0/` 保留正式版历史基线，不被后续迭代覆盖。截图流程不建立移动端、平板端或其他视口子目录。历史版本截图也可通过 Git commit / Tag 查询。截图脚本复用本机 Edge/Chrome，不保存浏览器 Profile、缓存或 Cookie，并自动检查图片、链接、同源 404、运行时错误、错误覆盖层和 1600px 桌面横向溢出。
+- `test:browser` 用六档浏览器宽度检查序厅、五座展厅和五份任务档案，并验证图像、中文正文、检索、章节跳转、返回位置和演示控制。
+- `screenshots` 以 1600 × 900 的视口重新生成 [序厅封面](docs/screenshots/review/entrance.png)、[六页长图](docs/screenshots/review/latest/)和[局部截图](docs/screenshots/review/final-check/)。
+- 推送到 `main` 后，[发布工作流](.github/workflows/deploy-pages.yml)会构建并部署到 GitHub Pages。
 
 ## 项目结构
 
@@ -116,7 +78,7 @@ node_modules/           npm 依赖安装目录，不纳入 Git
 
 ## 图片和资料来源
 
-项目中的图片、航天资料和数据来源记录在 `src/data/sources.json` 与 `tools/sources.yaml` 中。新增素材时应尽可能补充来源、用途和授权/引用说明。`src/assets/images.zip` 是已确认不再需要的历史传输归档，不纳入 Git，也不应重新上传。
+展图与来源分别记录在 [展品数据](src/data/assets.json)和[来源目录](src/data/sources.json)中。[延伸阅读](src/data/mediaLinks.json)收录外部资料链接。序厅采用[美国航天局发布的地球合成影像](https://science.nasa.gov/svs/blue-marble-2015/)。新增素材时应尽可能补充来源、用途和授权/引用说明。`src/assets/images.zip` 是已确认不再需要的历史传输归档，不纳入 Git，也不应重新上传。
 
 ## AI 辅助开发说明
 
@@ -124,6 +86,7 @@ node_modules/           npm 依赖安装目录，不纳入 Git
 
 ## 迭代记录与提示词档案
 
+- [V5.1 中文展厅与多端导览](docs/iterations/v5.1.md)
 - [Git 之前的历史回顾](docs/iterations/000-pre-git-history.md)
 - [迭代记录目录](docs/iterations/)
 - [Codex/AI 提示词档案说明](docs/prompts/README.md)
@@ -150,13 +113,3 @@ node_modules/           npm 依赖安装目录，不纳入 Git
 - [V5.0-RC3-PC 中文开发记录](docs/prompts/v5.0-rc3-pc.md)
 - [AI 辅助开发总日志](AI_DEVELOPMENT_LOG.md)
 - [更新日志](CHANGELOG.md)
-
-## 后续计划
-
-- V5.0 正式版已完成内容、策展、视觉与 PC 桌面终审；移动端与平板端不在本版本支持范围内。
-- 移动端与平板端在本轮明确冻结；发现的响应式问题统一记录到 V5.1 TODO，不为 PC 终审扩展截图或修改响应式结构。
-- 后续继续补强来源和授权明确的任务历史影像，不批量下载授权不清晰的媒体。
-- 为每轮迭代保存完整中文提示词、人工验收结果和遗留问题。
-- 持续整理图片与资料来源，减少重复素材和不必要的构建归档。
-- 建立更稳定的构建检查和发布流程。
-

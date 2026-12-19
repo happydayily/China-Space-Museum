@@ -3,10 +3,11 @@ import MissionProcess from '../MissionProcess/MissionProcess'
 import OfficialMedia from '../OfficialMedia/OfficialMedia'
 import { getAssetById, getAssetsByIds } from '../../utils/assetRegistry'
 
-export default function MissionHall({ hall, grandHall }) {
+export default function MissionHall({ hall, grandHall, chapter }) {
   const mainAsset = getAssetById(hall.mainAssetId)
   const secondaryAssets = getAssetsByIds(hall.secondaryAssetIds)
   const technicalAssets = getAssetsByIds(hall.technicalAssetIds)
+  const gallery = [...secondaryAssets, ...technicalAssets]
   const narrativeAsset = mainAsset ?? secondaryAssets[0] ?? technicalAssets[0]
 
   return (
@@ -34,42 +35,27 @@ export default function MissionHall({ hall, grandHall }) {
           <h2>为什么重要</h2>
           <dl>
             <div><dt>任务重要性</dt><dd>{hall.whyItMatters}</dd></div>
-            <div><dt>展品介绍</dt><dd>{mainAsset?.description || hall.introduction}</dd></div>
             <div><dt>历史意义</dt><dd>{narrativeAsset?.historicalImportance || '相关历史档案尚未公开'}</dd></div>
             <div><dt>技术突破</dt><dd>{narrativeAsset?.technicalAchievement || '相关技术档案尚未公开'}</dd></div>
           </dl>
-          <h3 className="technical-assets-title">技术资料</h3>
-          <div className="technical-assets">
-            {technicalAssets.length ? technicalAssets.map((asset) => (
-              <ImageViewer asset={asset} variant="technical" key={asset.id} />
-            )) : (
-              <div className="technical-empty">
-                <span>技术资料</span>
-                <p>暂无公开技术图像</p>
-              </div>
-            )}
-          </div>
         </aside>
       </section>
 
-      <section className="secondary-collection">
-        <div className="section-heading">
-          <span className="section-kicker">辅助影像 · {String(secondaryAssets.length).padStart(2, '0')} 件</span>
-          <h2>任务现场与实物</h2>
-        </div>
-        <div className="secondary-grid">
-          {secondaryAssets.length ? secondaryAssets.map((asset) => (
-            <ImageViewer asset={asset} variant="card" key={asset.id} />
-          )) : (
-            <div className="secondary-empty">
-              <strong>历史档案</strong>
-              <p>暂无公开辅助影像</p>
-            </div>
-          )}
-        </div>
-      </section>
+      {gallery.length > 0 && (
+        <section className="secondary-collection">
+          <div className="section-heading">
+            <span className="section-kicker">展品图录 · {String(gallery.length).padStart(2, '0')} 件</span>
+            <h2>{technicalAssets.length ? '任务影像与技术图解' : '任务现场与实物'}</h2>
+          </div>
+          <div className="secondary-grid">
+            {gallery.map(asset => (
+              <ImageViewer asset={asset} variant={asset.width / asset.height > 4 ? 'panorama' : 'card'} key={asset.id} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <MissionProcess hall={hall} />
+      <MissionProcess hall={hall} chapter={chapter} />
       <OfficialMedia mission={hall.id} color={hall.color} />
     </main>
   )

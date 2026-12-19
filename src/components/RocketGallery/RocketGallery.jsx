@@ -1,6 +1,4 @@
 import rockets from '../../data/rockets.json'
-import AssetMedia from '../AssetMedia/AssetMedia'
-import { findRelatedAsset } from '../../utils/assetRegistry'
 
 export default function RocketGallery() {
   return (
@@ -15,9 +13,8 @@ export default function RocketGallery() {
           <article className="rocket-card" key={rocket.name}>
             <header className="rocket-card-heading">
               <div className="rocket-index">{String(index + 1).padStart(2, '0')}</div>
-              <h3>{rocket.name}</h3>
+              <h3>{rocket.name.replace('二号F', '二号载人型').replace('三号B', '三号乙')}</h3>
             </header>
-            <AssetMedia asset={findRelatedAsset(rocket.name)} label={rocket.name} compact />
             <p className="rocket-introduction">{rocket.introduction}</p>
             <div className="rocket-narrative">
               <div><span>历史意义</span><p>{rocket.historicalImportance}</p></div>

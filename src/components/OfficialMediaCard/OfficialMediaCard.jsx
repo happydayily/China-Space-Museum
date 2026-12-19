@@ -1,4 +1,4 @@
-import { resolveAssetSource } from '../../utils/assetRegistry'
+import ImageViewer from '../ImageViewer/ImageViewer'
 
 const statusLabels = {
   'local-approved': '已获本地使用许可',
@@ -40,41 +40,24 @@ function SourceDetails({ item, type, source, url, attribution, license, usageSta
   )
 }
 
-export default function OfficialMediaCard({ item, index = 0, mode = item.displayMode || 'compact' }) {
+export default function OfficialMediaCard({ item, mode = item.displayMode || 'compact' }) {
   const type = mediaLabels[item.displayLabel || item.type || item.mediaType] || '官方资料'
   const source = item.source || item.sourceName || '官方机构'
   const url = item.url || item.sourceUrl
-  const usageStatus = item.usageStatus || 'link-only'
-  const imageSource = resolveAssetSource(item) || item.thumbnailUrl
-  const attribution = item.attribution || item.author
-  const license = item.license
-  const actionLabel = item.mediaType === 'official-video' ? '观看官方影像' : '查看来源'
-
-  if (mode === 'inline' || mode === 'compact') {
-    return (
-      <article className={`official-media-card official-media-card--${mode}`}>
-        <div className="official-media-inline-mark" aria-hidden="true">{item.mediaType === 'official-video' ? '▶' : '◌'}</div>
-        <div className="official-media-copy">
-          <div className="official-media-source-line"><span>{source}{item.year ? ` · ${item.year}` : ''}</span>{url ? <a href={url} target="_blank" rel="noreferrer" aria-label={`${actionLabel}：${item.title || item.sourceTitle || ''}`}>来源详情 <b>↗</b></a> : null}</div>
-          <h3>{item.title || item.sourceTitle}</h3>
-          {item.description ? <p>{item.description}</p> : null}
-          <SourceDetails item={item} type={type} source={source} url={url} attribution={attribution} license={license} usageStatus={usageStatus} />
-        </div>
-      </article>
-    )
-  }
-
+  const title = item.title || item.name || item.sourceTitle
+  const hasImage = item.localPath && mode === 'feature'
   return (
-    <article className={`official-media-card official-media-card--feature${imageSource ? ' official-media-card--image' : ''}`}>
-      <div className="official-media-cover">
-        {imageSource ? <img src={imageSource} alt={item.title || item.sourceTitle || ''} loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none' }} /> : null}
-        <span>{type}</span><strong>{String(index + 1).padStart(2, '0')}</strong><i aria-hidden="true">{item.mediaType === 'official-video' ? '▶' : '✦'}</i>
-      </div>
+    <article className={'official-media-card official-media-card--' + mode}>
+      {hasImage && <ImageViewer asset={item} variant="exhibit" />}
       <div className="official-media-copy">
-        <div className="official-media-source-line"><span>{source}{item.year ? ` · ${item.year}` : ''}</span>{url ? <a href={url} target="_blank" rel="noreferrer" aria-label={`${actionLabel}：${item.title || item.sourceTitle || ''}`}>来源详情 <b>↗</b></a> : null}</div>
-        <h3>{item.title || item.sourceTitle}</h3>
-        {item.description ? <p>{item.description}</p> : null}
-        <SourceDetails item={item} type={type} source={source} url={url} attribution={attribution} license={license} usageStatus={usageStatus} />
+        <div className="official-media-source-line">
+          <span>{source}{item.year ? ' · ' + item.year + (item.localPath ? ' 年发布' : '') : ''}</span>
+          {url && <a href={url} target="_blank" rel="noreferrer" aria-label={'查看来源 · ' + title}>查看来源 ↗</a>}
+        </div>
+        <h3>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
+        {item.description && !hasImage && <p>{item.description}</p>}
+        <SourceDetails item={item} type={type} source={source} url={url}
+          attribution={item.attribution || item.author} license={item.license} usageStatus={item.usageStatus || 'link-only'} />
       </div>
     </article>
   )

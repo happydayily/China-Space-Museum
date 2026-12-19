@@ -1,21 +1,37 @@
 [
   {
+    "id": "earth-viirs-2015",
+    "filename": "earth-viirs.jpg",
+    "title": "序厅地球纹理 · Blue Marble 2015",
+    "source_name": "NASA Scientific Visualization Studio",
+    "source_url": "https://science.nasa.gov/svs/blue-marble-2015/",
+    "downloadUrl": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030700/a030763/global_vir_2015287_mosaic_sm_print.jpg",
+    "author": "NASA Scientific Visualization Studio / Jesse Allen (SSAI), Amy Moran (GST) · Suomi NPP / VIIRS",
+    "year": 2015,
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "description": "序厅科普用地球底图，2015 年 10 月 14 日的卫星合成图。球面光照、轨道及星空为示意。"
+  },
+  {
     "id": "collected-shenzhou5-d8cabce68584",
     "filename": "shenzhou5-01-d8cabce685.jpg",
     "title": "神舟五号飞船陈列模型",
     "source_url": "https://commons.wikimedia.org/wiki/File:Shenzhou_5.jpg",
     "source_name": "维基共享资源（公有领域）",
     "download_time": "2026-08-25T10:15:55.285399+00:00",
-    "category": "shenzhou5"
+    "category": "shenzhou5",
+    "attribution": "Brücke-Osteuropa",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "id": "collected-shenzhou5-2a4d3ed6197b",
     "filename": "shenzhou5-02-2a4d3ed619.jpg",
-    "title": "神舟五号飞船返回舱复制品",
+    "title": "神舟五号全尺寸模型",
     "source_url": "https://commons.wikimedia.org/wiki/File:Shenzhou_5_replica.jpg",
     "source_name": "维基共享资源（知识共享署名 2.0）",
     "download_time": "2026-08-25T10:16:07.736615+00:00",
-    "category": "shenzhou5"
+    "category": "shenzhou5",
+    "attribution": "Hibiki Watabe",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   {
     "id": "collected-shenzhou5-4a5bb68eda6f",
@@ -24,7 +40,9 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Shenzhou_5_food.jpg",
     "source_name": "维基共享资源（知识共享署名 2.0）",
     "download_time": "2026-08-25T10:16:09.233229+00:00",
-    "category": "shenzhou5"
+    "category": "shenzhou5",
+    "attribution": "hibikiw",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   {
     "id": "collected-tiangong-c3130bc830f9",
@@ -33,7 +51,9 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Tianhe_core_module_mockup_at_CSTM_01.jpg",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
     "download_time": "2026-08-25T10:17:36.815542+00:00",
-    "category": "tiangong"
+    "category": "tiangong",
+    "attribution": "Shujianyang",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
     "id": "collected-tiangong-754c526f7813",
@@ -42,20 +62,28 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Wentian.jpg",
     "source_name": "维基共享资源（知识共享署名 4.0）",
     "download_time": "2026-08-25T10:17:53.149232+00:00",
-    "category": "tiangong"
+    "category": "tiangong",
+    "attribution": "中国载人航天工程办公室",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "id": "collected-origin-one-16c335bfed1c",
     "filename": "origin-one-01-16c335bfed.jpg",
-    "title": "东方红一号卫星陈列实物",
+    "title": "东方红一号卫星展品",
     "source_url": "https://commons.wikimedia.org/wiki/File:DFH-1_Satellite.jpg",
     "source_name": "维基共享资源（公有领域）",
     "download_time": "2026-08-25T12:08:25.6423575Z",
-    "category": "origin-one"
+    "category": "origin-one",
+    "attribution": "Brücke-Osteuropa",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "id": "collected-origin-one-97f7dcfd8831",
-    "filename": "origin-one-02-97f7dcfd88.png",
+    "filename": "dfh-1-structure-zh.svg",
+    "originalFilename": "origin-one-02-97f7dcfd88.png",
+    "attribution": "Amaury67",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "description": "参照原图重新绘制中文结构示意，采用知识共享署名—相同方式共享 4.0。",
     "title": "东方红一号卫星结构示意图",
     "source_url": "https://commons.wikimedia.org/wiki/File:DFH-1_descriptif.png",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
@@ -64,13 +92,16 @@
   },
   {
     "id": "collected-chang-e-8307a82b2343",
-    "filename": "chang-e-01-8307a82b23.png",
+    "filename": "chang-e-1-structure-zh.svg",
     "title": "嫦娥一号探测器结构示意图",
     "source_url": "https://commons.wikimedia.org/wiki/File:Chang%27e_1_Sch%C3%A9ma_L%C3%A9gend%C3%A9.png",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
     "download_time": "2026-08-25T10:22:00.053129+00:00",
     "category": "chang-e",
-    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。"
+    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。",
+    "attribution": "Kaynouky",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalFilename": "chang-e-01-8307a82b23.png"
   },
   {
     "id": "collected-chang-e-b13ef29ef990",
@@ -79,36 +110,46 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Moon_map_at_NMC.jpg",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
     "download_time": "2026-08-25T10:22:04.501750+00:00",
-    "category": "chang-e"
+    "category": "chang-e",
+    "attribution": "Shujianyang",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
     "id": "collected-chang-e-350bd2395f82",
     "filename": "chang-e-03-350bd2395f.jpg",
-    "title": "月球背面首幅全景影像",
+    "title": "嫦娥四号着陆区全景",
     "source_url": "https://commons.wikimedia.org/wiki/File:The_first_panorama_from_the_far_side_of_the_moon.jpg",
     "source_name": "维基共享资源（知识共享署名 4.0）",
     "download_time": "2026-08-25T10:22:10.937307+00:00",
-    "category": "chang-e"
+    "category": "chang-e",
+    "attribution": "中国国家航天局（CNSA）",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "id": "collected-tianwen-a88ee557caff",
-    "filename": "tianwen-01-a88ee557ca.png",
+    "filename": "tianwen-mars-orbit-zh.svg",
     "title": "天问一号火星环绕轨道示意图",
     "source_url": "https://commons.wikimedia.org/wiki/File:Trajectoire_orbitale_autour_de_Mars_de_Tianwen-1.png",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
     "download_time": "2026-08-25T10:22:15.764042+00:00",
     "category": "tianwen",
-    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。"
+    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。",
+    "attribution": "Kaynouky",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalFilename": "tianwen-01-a88ee557ca.png"
   },
   {
     "id": "collected-tianwen-71c9cb41fccb",
-    "filename": "tianwen-02-71c9cb41fc.png",
+    "filename": "tianwen-earth-mars-transfer-zh.svg",
     "title": "天问一号地火转移轨道示意图",
     "source_url": "https://commons.wikimedia.org/wiki/File:Tianwen-1_orbite_de_transfert_et_manoeuvres.png",
     "source_name": "维基共享资源（知识共享署名—相同方式共享 4.0）",
     "download_time": "2026-08-25T10:22:19.607552+00:00",
     "category": "tianwen",
-    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。"
+    "usage_note": "中文重绘示意，非官方原图；依据该条原始资料的公开技术信息制作，仅用于中文展陈解读。",
+    "attribution": "Camille Gévaudan，依据 Kaynouky 原图",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalFilename": "tianwen-02-71c9cb41fc.png"
   },
   {
     "id": "curated-chang-e-22553f7c24a8",
@@ -126,7 +167,9 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Tianwen-1_in_Mars_orbit.jpg",
     "source_name": "维基共享资源，凌欣/中国国家航天局供图（知识共享署名 4.0）",
     "download_time": "2026-08-25T12:08:25.6423575Z",
-    "category": "tianwen"
+    "category": "tianwen",
+    "attribution": "凌欣 / 中国国家航天局",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "id": "curated-tianwen-16526f52a3ea",
@@ -135,13 +178,15 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Zhurong-with-lander-selfie.png",
     "source_name": "维基共享资源，中国新闻社供图（知识共享署名 4.0）",
     "download_time": "2026-08-25T12:08:25.6423575Z",
-    "category": "tianwen"
+    "category": "tianwen",
+    "attribution": "中国新闻社",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "id": "curated-tiangong-0e4562ea9470",
     "filename": "tiangong-03-0e4562ea94.jpg",
     "title": "中国空间站完整组合体在轨全貌照片",
-    "source_url": "https://www.news.cn/politics/2023-11/28/c_1129997952.htm",
+    "source_url": "https://www.news.cn/2023-11/28/c_1129997952.htm",
     "source_name": "新华社/新华网（中国载人航天工程办公室供图）",
     "download_time": "2026-08-25T12:08:25.6423575Z",
     "category": "tiangong"
@@ -153,16 +198,19 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Dongfanghong-1_news.jpg",
     "source_name": "维基共享资源（《人民日报》1970 年报道，公有领域）",
     "category": "origin-one",
-    "usage_note": "历史档案，用于说明东方红一号发射成功的社会记录。"
+    "usage_note": "历史档案，用于说明东方红一号发射成功的社会记录。",
+    "attribution": "《人民日报》1970 年 4 月 26 日"
   },
   {
     "id": "curated-shenzhou5-yang-liwei-2003",
     "filename": "shenzhou5-yang-liwei-in-space.png",
     "title": "杨利伟在神舟五号飞船内展示国旗和联合国旗",
     "source_url": "https://commons.wikimedia.org/wiki/File:Shenzhou_5_in_space_Yang_Liwei.png",
-    "source_name": "维基共享资源（中国新闻社，知识共享署名 4.0）",
+    "source_name": "维基共享资源（中国新闻社，知识共享署名 3.0）",
     "category": "shenzhou5",
-    "usage_note": "真实任务影像，用于说明中国首次载人航天飞行。"
+    "usage_note": "真实任务影像，用于说明中国首次载人航天飞行。",
+    "attribution": "中国新闻社",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   },
   {
     "id": "official-long-march-5-launch-2019",
@@ -403,7 +451,7 @@
     "filename": "long-march-5-rollout.webp",
     "title": "长征五号转运",
     "source_url": "https://commons.wikimedia.org/wiki/File:Long_March_5_rolling_out_at_WSLS.jpg",
-    "source_name": "Wikimedia Commons",
+    "source_name": "维基共享资源",
     "category": "access-to-space",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_March_5_rolling_out_at_WSLS.jpg",
     "sourceName": "Wikimedia Commons",
@@ -424,7 +472,7 @@
     "filename": "gaofen-3-radar-images.webp",
     "title": "高分三号雷达影像",
     "source_url": "https://commons.wikimedia.org/wiki/File:Gaofen-3_radar_images.jpg",
-    "source_name": "Wikimedia Commons",
+    "source_name": "维基共享资源",
     "category": "space-based-china",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaofen-3_radar_images.jpg",
     "sourceName": "Wikimedia Commons",
@@ -445,16 +493,16 @@
     "filename": "tianwen-1-launch.webp",
     "title": "天问一号发射影像",
     "source_url": "https://commons.wikimedia.org/wiki/File:Tianwen-1_launch_01.jpg",
-    "source_name": "Wikimedia Commons",
+    "source_name": "维基共享资源",
     "category": "toward-planets",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tianwen-1_launch_01.jpg",
     "sourceName": "Wikimedia Commons",
     "sourceTitle": "Tianwen-1 launch 01",
     "year": 2020,
     "author": "中新网",
-    "attribution": "中新网",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "attribution": "中国新闻社",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "mediaType": "open-license-image",
     "usageStatus": "local-approved",
     "hallId": "toward-planets",

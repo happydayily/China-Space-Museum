@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+  <title id="title">东方红一号卫星结构</title>
+  <desc id="desc">左图展示多面体星体和伸展天线，右图倒置展示星上设备和电池组的位置。</desc>
+  <defs>
+    <radialGradient id="shade" cx=".24" cy=".16" r=".9">
+      <stop stop-color="#5783a2"/><stop offset="1" stop-color="#102b40"/>
+    </radialGradient>
+    <pattern id="paper" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" fill="none" stroke="#395262" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#0a1d2e" d="M0 0h1200v730H0z"/><path fill="url(#paper)" d="M0 0h1200v730H0z"/>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#ecf4fc">
+    <text x="55" y="78" font-size="40">东方红一号卫星结构</text>
+    <text x="1145" y="74" text-anchor="end" font-size="23" fill="#b2c7d2">结构示意 · 未按比例绘制</text>
+    <g stroke="#b4d7e8" fill="none" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M75 230 310 371 544 230M310 268V168" stroke-width="8"/>
+      <path fill="url(#shade)" d="m310 226 85 27 49 75v81l-46 74-88 29-88-29-46-74v-81l49-75z"/>
+      <path d="m225 253 85 30 85-30M176 328l69 37h130l69-37M222 483l88-20 88 20M310 283v-57m-85 27 20 112-23 118m173-230-20 112 23 118m-88-20v49"/>
+      <path fill="#142c3c" d="M176 352q134 90 268 0v48q-134 90-268 0z"/>
+      <path d="m202 399-131 90m346-90 131 90" stroke-width="8"/>
+      <path d="M653 374h500M898 465v90" stroke-width="7"/>
+      <path fill="url(#shade)" d="M769 389h260l-57 93-73 26-76-26z"/>
+      <path d="M789 423h220m-187 58h150m-73-92v119m-70-119 30 105m111-105-32 105"/>
+      <path fill="#243f53" d="M764 348h270v44H764zM832 264h134v84H832zM824 262h149v-16H824z"/>
+      <path fill="#b58c51" d="M788 322h35v26h-35zm187 0h35v26h-35z"/>
+    </g>
+    <g stroke="#e8b973" stroke-width="2" fill="none">
+      <path d="M104 170h206M460 187h80v44M899 247v-57m-93 131-40-46h-60m287 45 45-46h64"/>
+    </g>
+    <g fill="#f1c88e" font-size="25">
+      <text x="105" y="154">甚高频天线</text><text x="416" y="171">高频天线</text>
+      <text x="838" y="172">星上设备</text><text x="657" y="258">特高频天线</text><text x="1032" y="258">电池组</text>
+    </g>
+    <g font-size="28" text-anchor="middle"><text x="310" y="612">星体外观</text><text x="900" y="612">移除半球外壳后的倒置视图</text></g>
+    <text x="55" y="693" fill="#a9c2d2" font-size="20">中文重绘 · 原图作者及许可见展品来源</text>
+  </g>
+</svg>

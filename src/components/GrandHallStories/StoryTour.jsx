@@ -1,24 +1,35 @@
 import { useEffect, useState } from 'react'
+import { followLink } from '../../utils/navigation'
 
-export default function StoryTour({ items = [] }) {
-  const [activeId, setActiveId] = useState(items[0]?.id)
+export default function StoryTour({ items, hallId }) {
+  const [activeId, setActiveId] = useState(items[0].id)
+  const hallPath = '#grand-hall/' + hallId
 
   useEffect(() => {
-    const sections = items.map((item) => document.getElementById(item.id)).filter(Boolean)
-    if (!sections.length || !('IntersectionObserver' in window)) return undefined
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-      if (visible[0]) setActiveId(visible[0].target.id)
-    }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, 1] })
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    const sections = items.map(item => document.getElementById(item.id))
+    function syncChapter() {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      const current = sections.filter(section => section.getBoundingClientRect().top <= Math.max(84, innerHeight * .22)).pop()
+      setActiveId(atEnd ? items.at(-1).id : current?.id || items[0].id)
+    }
+    syncChapter()
+    window.addEventListener('scroll', syncChapter, { passive: true })
+    window.addEventListener('resize', syncChapter)
+    return () => {
+      window.removeEventListener('scroll', syncChapter)
+      window.removeEventListener('resize', syncChapter)
+    }
   }, [items])
 
   return (
     <nav className="story-tour" aria-label="本厅导览">
       <span>本厅导览</span>
-      {items.map((item) => <a className={activeId === item.id ? 'is-active' : ''} href={`#${item.id}`} aria-current={activeId === item.id ? 'location' : undefined} key={item.id}>{item.label}</a>)}
+      {items.map(item => (
+        <a key={item.id} href={hallPath + '/' + item.id} onClick={e => followLink(e)}
+          className={activeId === item.id ? 'is-active' : ''} aria-current={activeId === item.id ? 'location' : undefined}>
+          {item.label}
+        </a>
+      ))}
     </nav>
   )
 }

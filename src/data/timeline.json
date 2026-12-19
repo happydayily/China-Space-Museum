@@ -1,6 +1,7 @@
 [
   {
     "id": "space-program-begins-1956",
+    "destination": "#grand-hall/access-to-space",
     "year": "1956",
     "title": "中国航天事业起步",
     "category": "中国航天起步",
@@ -14,6 +15,7 @@
   },
   {
     "id": "dongfanghong-1-1970",
+    "destination": "#hall/origin-one",
     "year": "1970",
     "title": "东方红一号",
     "category": "卫星时代",
@@ -27,6 +29,7 @@
   },
   {
     "id": "recoverable-satellite-1975",
+    "destination": "#grand-hall/space-based-china",
     "year": "1975",
     "title": "返回式卫星",
     "category": "卫星时代",
@@ -37,6 +40,7 @@
   },
   {
     "id": "project-921-1992",
+    "destination": "#grand-hall/humans-in-space/human-core",
     "year": "1992",
     "title": "921 工程",
     "category": "载人航天",
@@ -47,6 +51,7 @@
   },
   {
     "id": "shenzhou-5-2003",
+    "destination": "#hall/shenzhou5",
     "year": "2003",
     "title": "神舟五号",
     "category": "载人航天",
@@ -60,6 +65,7 @@
   },
   {
     "id": "change-1-2007",
+    "destination": "#hall/chang-e/change-1",
     "year": "2007",
     "title": "嫦娥一号",
     "category": "深空探索",
@@ -73,6 +79,7 @@
   },
   {
     "id": "change-3-2013",
+    "destination": "#hall/chang-e/change-3",
     "year": "2013",
     "title": "嫦娥三号",
     "category": "深空探索",
@@ -83,6 +90,7 @@
   },
   {
     "id": "beidou-3-2020",
+    "destination": "#grand-hall/space-based-china/satellite-core",
     "year": "2020",
     "title": "北斗三号全球卫星导航系统",
     "category": "卫星时代",
@@ -93,6 +101,7 @@
   },
   {
     "id": "change-5-2020",
+    "destination": "#hall/chang-e/change-5",
     "year": "2020",
     "title": "嫦娥五号",
     "category": "深空探索",
@@ -103,6 +112,7 @@
   },
   {
     "id": "tianwen-1-2021",
+    "destination": "#hall/tianwen",
     "year": "2021",
     "title": "天问一号",
     "category": "深空探索",
@@ -116,10 +126,11 @@
   },
   {
     "id": "china-space-station-2022",
+    "destination": "#hall/tiangong",
     "year": "2022",
     "title": "中国空间站",
     "category": "载人航天",
-    "description": "天和核心舱与问天、梦天实验舱形成 T 字基本构型，中国空间站全面建成。",
+    "description": "天和核心舱与问天、梦天实验舱形成丁字基本构型，中国空间站全面建成。",
     "importance": 5,
     "featured": true,
     "historicalSignificance": "中国拥有长期有人照料的国家级空间实验室。",
@@ -129,6 +140,7 @@
   },
   {
     "id": "change-6-2024",
+    "destination": "#hall/chang-e/change-6",
     "year": "2024",
     "title": "嫦娥六号",
     "category": "深空探索",
@@ -138,7 +150,28 @@
     "relatedMission": "change-6"
   },
   {
+    "id": "tianwen-2-2025",
+    "destination": "#grand-hall/toward-planets/tianwen-2",
+    "year": "2025",
+    "title": "天问二号启程",
+    "category": "深空探索",
+    "description": "5 月 29 日，天问二号从西昌出发，飞往目标近地小行星。",
+    "importance": 5,
+    "relatedMission": null
+  },
+  {
+    "id": "tianwen-2-2026",
+    "destination": "#grand-hall/toward-planets/tianwen-2",
+    "year": "2026",
+    "title": "天问二号首次采样",
+    "category": "深空探索",
+    "description": "7 月 1 日，天问二号与目标小行星交会。12 月 5 日，探测器采得样品并顺利复飞。",
+    "importance": 5,
+    "relatedMission": null
+  },
+  {
     "id": "crewed-lunar-landing-future",
+    "destination": "#grand-hall/to-the-moon/story-next",
     "year": "未来",
     "title": "载人登月",
     "category": "未来航天",

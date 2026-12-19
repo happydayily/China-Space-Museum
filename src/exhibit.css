@@ -1,0 +1,196 @@
+/* 展厅入口和实物图版 */
+.hall-opening {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  align-items: center;
+  padding: clamp(36px, 4vw, 70px) var(--edge);
+  background: radial-gradient(ellipse at 75% 65%, color-mix(in srgb,var(--hall-color) 23%,#0b1926), transparent 66%), var(--night);
+  color: var(--museum-white);
+  gap: 5vw;
+}
+.grand-hall-page .hall-page-nav, .hall-page-nav { background: var(--night); color: #f2ede6; }
+.hall-opening .section-kicker { color: var(--gold); font: 16px/1.6 'Microsoft YaHei',sans-serif; letter-spacing: .12em; }
+.hall-opening h1 {
+  font: 600 clamp(58px,6vw,96px)/1.28 'STZhongsong','Songti SC','SimSun',serif;
+  letter-spacing: .055em;
+  margin: 20px 0 28px;
+}
+.hall-opening p { margin: 0; color: #c6d4dc; font-size: clamp(18px,1.6vw,24px); max-width: 21em; line-height: 1.8; }
+.hall-opening p::before { content: ''; display: block; width: 46px; border-top: 2px solid var(--gold); margin-bottom: 24px; }
+.hall-opening .image-viewer-trigger { height: auto; border: 0; }
+.hall-opening .image-viewer-trigger img { aspect-ratio: 16 / 9; }
+.hall-opening .image-viewer--cover figcaption {
+  background: none;
+  padding: 12px 0 0;
+  color: #b6c9d4;
+  font-size: 15px;
+  line-height: 1.6;
+  border: 0;
+}
+.hall-opening .image-viewer-trigger::before { box-shadow: none; }
+.hall-opening .image-viewer-zoom { padding: 7px 12px; font-size: 14px; }
+.story-page > section { scroll-margin-top: 62px; }
+.story-page > :is(.grand-story, .story-why, .deep-dive, .story-tail), .story-tour { padding-inline: var(--edge); }
+.story-tour a.is-active::before { content: none; }
+.story-tour a { min-height: 46px; text-align: center; }
+.story-tour > span { color: #8e531d; }
+.story-page .story-why { display: grid; grid-template-columns: 19% auto; align-items: baseline; gap: 24px; padding-block: 50px; }
+.story-page .story-why p { max-width: 50em; margin: 0; font-size: clamp(18px,1.52vw,23px); line-height: 1.86; }
+.story-page .story-why .section-kicker { font-size: 18px; }
+.story-page .grand-story, .story-page .deep-dive, .story-page .story-tail { padding-block: clamp(58px,6.5vw,98px); }
+.story-page :is(h2,h3) { text-wrap: pretty; letter-spacing: 0; }
+.story-page :is(.story-heading, .deep-dive-heading) h2, .story-tail h2, .asteroid-report h2 {
+  font: 600 clamp(30px,3vw,46px)/1.4 'STZhongsong','Songti SC','SimSun',serif;
+  margin: 12px 0 18px;
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+.story-page :is(.story-heading,.deep-dive-heading) > p { font-size: clamp(17px,1.4vw,21px); }
+.story-page :is(.deep-dive-heading,.story-tail,.story-heading) .section-kicker,
+.story-page .story-media-meta, .story-page .lunar-sample-note > :is(span,a) { color: #76542f; }
+.story-page .story-media-meta { margin-top: 8px; font-size: 15px; }
+.story-page :is(.asset-media,.story-media,.official-media-copy,.official-media-card,.deep-dive-copy,.planetary-anchor-grid article > div,.launch-step) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.story-page .asset-media { width: 100%; margin: 0; background: transparent; border: 0; }
+.story-page .asset-media .image-viewer-trigger {
+  display: grid;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--museum-deep);
+  color: white;
+}
+.story-page .asset-media .image-viewer-trigger img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 480px;
+  object-fit: contain;
+}
+.story-page .asset-media figcaption {
+  display: block;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a5763;
+  padding: 10px 0;
+}
+.asset-media .image-viewer-zoom { font-size: 14px; opacity: 0; transition: opacity .2s; }
+.asset-media .image-viewer-trigger:is(:hover,:focus-visible) .image-viewer-zoom { opacity: 1; }
+.image-viewer .image-viewer-trigger:hover img, .asset-media .image-viewer-trigger:hover img { transform: none; }
+.story-page .deep-dive-item .deep-dive-copy>p { font-size: clamp(16px,1.4vw,20px); line-height: 1.8; }
+.deep-dive-copy button, .story-page .story-mission-link, .human-chapters button, .satellite-origin-card button { cursor: pointer; }
+.story-page .launch-support-copy :is(h3,p) { color: var(--museum-ink); }
+.story-page .launch-support-copy > p { color: var(--museum-ink-soft); }
+.story-page .grand-story--launch .launch-ladder { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 12px; align-items: stretch; }
+.launch-step { display: flex; flex-direction: column; justify-content: flex-start; }
+.launch-step h3 { line-height: 1.45; }
+.launch-step .rocket-silhouette { margin: auto auto 18px; }
+.launch-step-metrics span { display: block; line-height: 1.7; }
+.launch-step-metrics .launch-step-payload::before, .launch-step-metrics .launch-step-height::before { content: none; }
+.story-page .launch-step-details dl div { display: block; }
+.launch-step-details dd { margin: 4px 0 10px; }
+.story-page .launch-step-details summary { padding-block: 10px; }
+.story-page .planetary-anchor-grid > article { display: block; min-width: 0; }
+.story-page .planetary-anchor-grid > article > div + div { margin-top: 20px; }
+.story-page .planetary-anchor-grid .asset-media img { max-height: 400px; }
+.story-page .planetary-anchor-grid > article .story-media .official-media-card { display: block; }
+.story-page .planetary-anchor-grid .official-media-cover img { max-height: 230px; }
+.asteroid-report {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  column-gap: 7vw;
+  padding: clamp(48px,6vw,92px) var(--edge);
+  background: #142532;
+  color: #f1eee5;
+}
+.asteroid-report p { color: #d0dbe0; font-size: clamp(17px,1.4vw,21px); }
+.asteroid-report ol { margin: 0; list-style: none; padding: 0; font-size: 19px; }
+.asteroid-report li { padding: 15px 0; border-top: 1px solid #ffffff38; }
+.asteroid-report time { color: var(--gold); display: block; font-family: Georgia,serif; letter-spacing: .1em; }
+.asteroid-sources { display: flex; flex-wrap: wrap; gap: 16px; color: #bfccd2; font-size: 16px; }
+.asteroid-report a { color: var(--gold); text-decoration: none; }
+
+/* 影像资料、来源与图注 */
+.official-media-card .official-media-source-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; justify-content: space-between; }
+.official-media-card .official-media-source-line > span { white-space: normal; font-size: 15px; }
+.official-media-card .official-media-copy .official-media-source-line > a { margin: 0; color: #875323; font-size: 15px; }
+.story-page .story-media .official-media-card { height: auto; min-height: 0; grid-template-rows: auto; }
+.story-page .story-media .official-media-card .official-media-copy { height: auto; padding: 16px; overflow: visible; }
+.story-media .official-media-card .official-media-copy h3 { min-height: 0; margin: 9px 0; line-height: 1.5; font-size: 19px; color: var(--museum-ink); }
+.official-media-copy h3 a { color: inherit; margin: 0; font: inherit; }
+.official-media-copy h3 a:hover { text-decoration: underline; }
+.story-page .story-media .official-media-card .official-media-copy p { font-size: 16px; color: #4d5964; line-height: 1.7; }
+.story-media .official-media-details { opacity: 1; }
+.official-media-card .official-media-details :is(summary,dl) { font-size: 15px; }
+.official-media-card .official-media-details summary { color: #805120; }
+.official-media-card .official-media-details dl { overflow-wrap: anywhere; }
+.official-media-card .official-media-details dd { min-width: 0; margin: 0; }
+.official-media-card .official-media-details dl > div { display: grid; grid-template-columns: 5.8em minmax(0,1fr); gap: 8px; }
+.official-media-details dl dd a { margin: 0; }
+.story-media .official-media-card .official-media-cover { display: block; height: auto; padding: 0; background: var(--museum-deep); min-height: 0; }
+.story-media .official-media-card .official-media-cover img { display: block; position: static; width: 100%; height: auto; max-height: 440px; object-fit: contain; opacity: 1; filter: none; }
+.official-media-cover::before, .official-media-cover::after { content: none; }
+.hall-page .official-media-card { display: block; border: 0; border-top: 1px solid #a6c6dd50; background: none; }
+.hall-page .official-media-grid { gap: 24px; }
+.hall-page .official-media-copy { padding-inline: 0; }
+.hall-page .official-media-copy h3 { color: #ecf4ff; }
+.hall-page .official-media-card :is(.official-media-source-line > span, .official-media-details dl, .official-media-details dt) { color: #acbfd4; }
+.hall-page .official-media-card :is(.official-media-copy a, .official-media-details summary) { color: var(--gold) !important; }
+.hall-page .mission-hall-hero { padding-block: 65px 50px; gap: 20px; }
+.hall-page .mission-hall-hero h1 { font: 600 clamp(46px,6vw,90px)/1.26 'STZhongsong','Songti SC','SimSun',serif; letter-spacing: .04em; }
+.hall-page .mission-hall-year { font: clamp(25px,4vw,58px) Georgia,serif; text-shadow: none; }
+.hall-page .image-viewer-trigger img { object-fit: contain; }
+.hall-page .image-viewer-trigger { background: #091625; }
+.hall-page .image-viewer-trigger::before { content: none; }
+dialog.image-lightbox { width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; margin: 0; border: 0; }
+dialog.image-lightbox:not([open]) { display: none; }
+.lightbox-meta a { display: inline-block; padding: 6px 12px 6px 0; }
+.lightbox-stage:fullscreen { background: #040914; }
+.lightbox-stage:fullscreen img { max-height: 95dvh; }
+.lightbox-stage button { position: absolute; right: 16px; top: 16px; background: var(--night); color: white; border: 1px solid #fff; padding: 12px; cursor: pointer; }
+.stage-controls { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 16px; }
+.stage-controls button { min-width: 44px; min-height: 44px; border: 1px solid #92abc0; background: none; color: #e7f2ff; cursor: pointer; font: inherit; padding: 6px 12px; }
+.stage-controls button:hover { color: var(--hall-color); border-color: currentColor; }
+.stage-controls span { min-width: 3.5em; text-align: center; }
+.mission-process[data-playing="false"] * { animation-play-state: paused !important; }
+.near-earth-orbit .crew-spacecraft { transform: none; inset: 0 auto auto 0; margin: 0; offset-path: ellipse(50% 50% at 50% 50%); animation-name: circle-earth; }
+@keyframes circle-earth { to { offset-distance: 100%; } }
+.mission-process .mars-chapters article { opacity: 1; }
+.mission-process .mars-chapters li.active button { color: var(--hall-color); }
+.mission-process .mars-chapters li.active button strong { font-weight: 700; }
+.mission-process .process-header h2 { line-height: 1.3; }
+.mission-hall .section-heading h2, .mission-hall .official-media-heading h2 { line-height: 1.36; letter-spacing: 0; font-size: clamp(30px,3.3vw,48px); }
+.story-page .hall-opening p, .hall-opening p { text-wrap: pretty; }
+.story-page .deep-dive--layout-chapters .deep-dive-item:nth-child(2) > .asset-media { grid-column: 3; }
+.story-page .deep-dive--layout-chapters .deep-dive-meta { flex-direction: column; align-items: start; }
+.story-page .deep-dive--layout-chapters .deep-dive-meta b { white-space: nowrap; }
+.story-page .deep-dive .deep-dive-schematic { padding: 0; background: #0c2031; display: grid; min-height: 0; }
+.deep-dive .deep-dive-schematic svg { width: 100%; height: auto; }
+.story-page .deep-dive .deep-dive-item .asset-media .image-viewer-trigger img { min-height: 0; }
+.story-page .human-chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3vw; }
+.story-page .human-chapters > article { padding-right: 0; min-height: 0; }
+.story-page .human-chapters h3, .station-portrait h3 { color: var(--museum-ink); margin: 10px 0 12px; font-size: clamp(24px,2.25vw,36px); }
+.story-page .human-chapters p, .station-portrait p { color: var(--museum-ink-soft); font-size: clamp(17px,1.4vw,21px); line-height: 1.8; margin-top: 0; }
+.story-page .human-chapters button { background: transparent; border: 1px solid var(--hall-human); color: #245849; padding: 12px 16px; margin-top: 14px; font-size: 16px; }
+.story-page .human-chapters button:hover { background: #e1e9e1; }
+.station-portrait { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; align-items: center; margin-block: 32px; }
+.station-portrait .story-media { margin-top: 22px; }
+.story-page .story-media .official-media-card .official-media-details dl div { display: block; }
+.story-page .launch-step h3 { font-size: clamp(18px,1.5vw,23px); text-wrap: balance; }
+.story-page .height-scale .rocket-silhouette { border-radius: 0; background: none; width: 56px; }
+.story-page .height-scale .rocket-silhouette::before, .story-page .height-scale .rocket-silhouette::after { display: none; }
+.story-page .height-scale .rocket-silhouette svg { height: 100%; width: 100%; }
+.lunar-process-visual .moon-diagram { inset: 55px 0 auto; width: 100%; height: calc(100% - 195px); }
+.moon-diagram text { fill: #d2e6f8; font-size: 30px; text-anchor: middle; }
+.moon-diagram .lunar-route-progress { transition: none; }
+@media (max-width: 760px) {
+  .lunar-process-visual .moon-diagram { top: 74px; height: 210px; }
+  .moon-diagram text { font-size: 45px; }
+}

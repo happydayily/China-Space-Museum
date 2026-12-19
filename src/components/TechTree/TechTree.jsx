@@ -8,12 +8,11 @@ const branches = [
 
 export default function TechTree({ compact = false }) {
   return <section className={`tech-section ${compact ? 'tech-section--compact' : ''}`}>
-    <div className="section-heading"><span className="section-kicker">共同技术底座 · 五大方向</span><h2>{compact ? '一项能力，支撑多条主线。' : '技术发展树'}</h2><p>{compact ? '它们不是五张并列名片，而是随着任务边界一起生长的基础能力。' : '每一项突破，都是下一次远征的起点。'}</p></div>
+    <div className="section-heading"><span className="section-kicker">共同技术底座 · 五大方向</span><h2>{compact ? '一项能力，支撑多条主线。' : '技术发展树'}</h2><p>{compact ? '从一次发射到一次远航，五个技术方向贯穿其中。' : '每一项突破，都是下一次远征的起点。'}</p></div>
     <div className="tech-tree" aria-label="共同技术底座五个方向">
       {branches.map(([branch, summary, relation], i) => <div className="tech-branch" key={branch}>
         <span className="branch-node">0{i + 1}</span>
         <div><h3>{branch}</h3><p>{summary}</p><small className="branch-relation">{relation}</small></div>
-        <span className="branch-arrow" aria-hidden="true">→</span>
       </div>)}
     </div>
   </section>

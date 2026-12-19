@@ -19,8 +19,8 @@ export default function OfficialMedia({ mission, hallId, color }) {
   return (
     <section className="official-media" style={{ '--hall-color': color }}>
       <header className="official-media-heading">
-        <div><span className="section-kicker">权威来源 · 外链浏览</span><h2>官方影像</h2></div>
-        <p>以下内容来自中国航天官方机构、新华社或央视官方平台。项目不保存大型视频文件。</p>
+        <div><span className="section-kicker">延伸阅读</span><h2>任务原始资料</h2></div>
+        <p>选择资料标题，在新窗口查看官方报道、影像或专题。</p>
       </header>
       <div className="official-media-grid">
         {links.map((item, index) => <OfficialMediaCard item={item} index={index} mode={item.displayMode || 'feature'} key={item.id} />)}

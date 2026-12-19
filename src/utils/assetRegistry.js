@@ -41,7 +41,9 @@ export function getAssetsByIds(ids = []) {
 export function findAssetSourceRecord(asset) {
   if (!asset) return null
   const filename = normalizeLocalPath(asset.localPath).split('/').pop()
-  return sources.find((source) => source.id === asset.id || source.filename === filename) ?? null
+  return sources.find(source => source.id === asset.id)
+    ?? sources.find(source => filename && source.filename === filename)
+    ?? null
 }
 
 export function getAssetsByRole(category, role) {

@@ -3,12 +3,13 @@ import useProcessPlayback from './useProcessPlayback'
 
 export default function MarsProcess({ process }) {
   const stages = process.chapters.flatMap((chapter) => chapter.stages.map((stage) => ({ ...stage, chapterId: chapter.id })))
-  const [activeIndex, setActiveIndex] = useProcessPlayback(stages.length)
+  const playback = useProcessPlayback(stages.length)
+  const { activeIndex, select } = playback
   const activeStage = stages[activeIndex]
 
   return (
-    <section className="mission-process mission-process--mars">
-      <ProcessHeader process={process} />
+    <section ref={playback.container} data-playing={playback.playing} className="mission-process mission-process--mars">
+      <ProcessHeader process={process} playback={playback} />
       <div className={`mars-visual mars-visual--${activeStage.chapterId}`}>
         <div className="mars-sun"><span>太阳</span></div>
         <div className="mars-earth"><span>地球</span></div>
@@ -28,7 +29,7 @@ export default function MarsProcess({ process }) {
               <ol>
                 {chapterIndexes.map((index) => (
                   <li className={index === activeIndex ? 'active' : ''} key={stages[index].id}>
-                    <button type="button" onClick={() => setActiveIndex(index)}>
+                    <button type="button" onClick={() => select(index)} aria-current={activeIndex === index ? 'step' : undefined}>
                       <span>{String(index + 1).padStart(2, '0')}</span><strong>{stages[index].title}</strong>
                     </button>
                   </li>
