@@ -112,7 +112,6 @@
 .launch-comparison a { display: inline-block; margin-right: 1em; font-size: 16px; color: #805120; }
 .launch-comparison a:hover { text-decoration: underline; }
 .launch-step-metrics span { display: block; line-height: 1.7; }
-.launch-step-metrics .launch-step-payload::before, .launch-step-metrics .launch-step-height::before { content: none; }
 .story-page .launch-step-details dl div { display: block; }
 .launch-step-details dd { margin: 4px 0 10px; }
 .story-page .launch-step-details summary { padding-block: 10px; }
@@ -120,7 +119,6 @@
 .story-page .planetary-anchor-grid > article > div + div { margin-top: 20px; }
 .story-page .planetary-anchor-grid .asset-media img { max-height: 400px; }
 .story-page .planetary-anchor-grid > article .story-media .official-media-card { display: block; }
-.story-page .planetary-anchor-grid .official-media-cover img { max-height: 230px; }
 .asteroid-report {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -154,9 +152,6 @@
 .official-media-card .official-media-details dd { min-width: 0; margin: 0; }
 .official-media-card .official-media-details dl > div { display: grid; grid-template-columns: 5.8em minmax(0,1fr); gap: 8px; }
 .official-media-details dl dd a { margin: 0; }
-.story-media .official-media-card .official-media-cover { display: block; height: auto; padding: 0; background: var(--museum-deep); min-height: 0; }
-.story-media .official-media-card .official-media-cover img { display: block; position: static; width: 100%; height: auto; max-height: 440px; object-fit: contain; opacity: 1; filter: none; }
-.official-media-cover::before, .official-media-cover::after { content: none; }
 .hall-page .official-media-card { display: block; border: 0; border-top: 1px solid #a6c6dd50; background: none; }
 .hall-page .official-media-grid { gap: 24px; }
 .hall-page .official-media-copy { padding-inline: 0; }

@@ -1,0 +1,2 @@
+# GitHub 源码包也需要保留 Windows 启动器的 CRLF 换行。
+*.cmd -text whitespace=cr-at-eol

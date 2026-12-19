@@ -69,7 +69,9 @@ function Home({ expanded, tour, origin }) {
       <TechTree />
       <footer className="footer">
         <span>中国航天发展史数字博物馆</span>
-        <a href="https://happydayily.github.io/China-Space-Museum/" target="_blank" rel="noreferrer">在线展馆 ↗</a>
+        <a href="https://github.com/happydayily/China-Space-Museum" target="_blank" rel="noreferrer">项目源码 ↗</a>
+        <a href={import.meta.env.PROD ? import.meta.env.BASE_URL + 'licenses.txt' : 'https://github.com/happydayily/China-Space-Museum/blob/main/LICENSE'} target="_blank" rel="noreferrer">代码许可 ↗</a>
+        <a href="https://github.com/happydayily/China-Space-Museum/blob/main/docs/media-rights.md" target="_blank" rel="noreferrer">图片版权与来源 ↗</a>
         <a href="#" onClick={e => followLink(e)}>回到顶部 ↑</a>
       </footer>
     </main>

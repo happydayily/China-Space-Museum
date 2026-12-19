@@ -53,6 +53,13 @@ async function inspectGallery(page, title) {
     assert.equal(await dialog.locator('img').getAttribute('src'), await trigger.locator('img').getAttribute('src'))
     const source = sources.find(record => record.id === id)
     assert.equal(await dialog.locator('a').first().getAttribute('href'), source.source_url)
+    const credit = await dialog.locator('dl').innerText()
+    for (const field of [source.attribution, source.license, source.licenseNote].filter(Boolean)) {
+      assert.ok(credit.includes(field), info.name + ' 未显示 ' + field)
+    }
+    const licenseLink = dialog.getByRole('link', { name: '查看许可' })
+    if (source.licenseUrl) assert.equal(await licenseLink.getAttribute('href'), source.licenseUrl)
+    else assert.equal(await licenseLink.count(), 0, info.name + ' 不应显示未经核实的许可')
     await measure(page, title + ' / ' + info.name)
     if (ids.length > 1) {
       await page.keyboard.press('ArrowRight')

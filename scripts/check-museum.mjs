@@ -26,6 +26,15 @@ function checkCollection() {
   const earth = sources.find(record => record.id === 'earth-viirs-2015')
   assert.ok(earth?.source_url && earth.filename, '序厅地球底图缺少来源')
   paths.add('images/' + earth.filename)
+  assert.equal(sources.length, paths.size, '请移除没有对应图片的来源记录')
+  const rights = readFileSync('docs/media-rights.md', 'utf8').split('\n')
+  for (const record of sources) {
+    const { title, source_url, attribution, license, licenseUrl, licenseNote } = record
+    assert.ok(attribution, title + ' 缺少署名')
+    assert.ok(license && licenseUrl || !license && !licenseUrl && licenseNote, title + ' 需要许可名称和链接，或单独的使用说明')
+    assert.ok(rights.some(line => line.includes(source_url) && (!licenseUrl || line.includes(licenseUrl))),
+      title + ' 在图片版权说明中缺少对应的来源或许可链接')
+  }
   const files = readdirSync('src/assets/images', { recursive: true })
     .filter(path => /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(path))
     .map(path => 'images/' + path.replaceAll('\\', '/'))
@@ -36,7 +45,6 @@ function checkCollection() {
     const source = sources.find(item => item.id === asset.id)
     assert.ok(source?.source_url, '缺少图片来源 ' + asset.name)
     assert.equal(source.filename, filename, '来源与展图文件不符 ' + asset.name)
-    if (source.source_url.includes('commons.wikimedia.org')) assert.ok(source.attribution, asset.name + ' 缺少署名')
     assert.ok(asset.width && asset.height, '缺少图像尺寸 ' + asset.name)
   }
   for (const hall of missions) {

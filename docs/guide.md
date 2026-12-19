@@ -25,14 +25,14 @@
 
   > 根据我给的原始图注，写两句给第一次来参观的人看的话。第一句指一个图上看得见的细节，第二句解释它与任务的关系。没有依据的内容单独列出来，留给我核对。
 - **核对身份和日期。** 地面模型、在轨照片、教学示意要写清楚。老报纸上的出版日期也可能和发射日期不同。
-- **保留署名和许可。** 记录原始页面、作者、许可和改动说明。无法确认能否转载时，保留原文链接。不要直接把整套图片当成可自由使用的素材包。
+- **保留署名和许可。** 代码可以按 [MIT 许可证](../LICENSE) 复用。选图时另查[图片版权与来源](media-rights.md)，记下作者、原始页面、许可版本和改动。无法确认能否转载时，可以只放原文链接。
 - **把演示停在最后一步。** 有一次神舟五号的文字已经写到着陆，光点还在绕地球飞。逐步比对图和文字，然后把发现的问题写进测试，下次改动就能及时发现。
 
 ## 动手改一处
 
 | 想改什么 | 从哪里开始 |
 | --- | --- |
-| 一张展图 | 图片放进 [images](../src/assets/images)，在[展品表](../src/data/assets.json)和[来源表](../src/data/sources.json)填入相同的 `id`。核对文件名、宽高、图注和署名。要在任务图录中显示它，把编号加进对应任务的 `secondaryAssetIds`。 |
+| 一张展图 | 图片放进 [images](../src/assets/images)，在[展品表](../src/data/assets.json)和[来源表](../src/data/sources.json)填入相同的 `id`。核对文件名、宽高和图注，同步更新[图片署名与许可](media-rights.md)。要在任务图录中显示它，把编号加进对应任务的 `secondaryAssetIds`。 |
 | 一站导览 | 在 [GuidedTour.jsx](../src/components/ImageViewer/GuidedTour.jsx) 填入展品编号、观察提示和目标地址。换图时记得同步改讲解。 |
 | 一条年表 | 在 [timeline.json](../src/data/timeline.json) 填写 `destination`，例如 `#hall/chang-e/change-6`。复制地址到新标签页，检查它能否直接落到对应章节。 |
 | 一段任务 | [halls.json](../src/data/halls.json) 管任务图文，[missionProcesses.json](../src/data/missionProcesses.json) 管步骤。新增步骤时也要检查[任务示意图](../src/components/MissionProcess/MissionDiagrams.jsx)中的位置。 |

@@ -78,10 +78,10 @@ export function PhotoDialog({ items, index, onSelect, onClose, guided = false })
         <dl>
           {asset.historicalImportance && <div><dt>历史意义</dt><dd>{asset.historicalImportance}</dd></div>}
           {asset.technicalAchievement && <div><dt>技术成就</dt><dd>{asset.technicalAchievement}</dd></div>}
-          <div><dt>来源</dt><dd>{asset.sourceName || source?.source_name || '馆藏档案'}</dd></div>
-          {source?.attribution && <div><dt>作者署名</dt><dd>{source.attribution}</dd></div>}
-          {asset.localPath.endsWith('.svg') && <div><dt>制图说明</dt><dd>本馆依据原图中文重绘，采用与原图相同的许可。</dd></div>}
-          {asset.license && <div><dt>使用许可</dt><dd>{asset.license}</dd></div>}
+          <div><dt>来源</dt><dd>{source?.source_name || '馆藏档案'}</dd></div>
+          {source?.attribution && <div><dt>署名</dt><dd>{source.attribution}</dd></div>}
+          {source?.license && <div><dt>使用许可</dt><dd>{source.license}</dd></div>}
+          {source?.licenseNote && <div><dt>使用说明</dt><dd>{source.licenseNote}</dd></div>}
         </dl>
         {source?.source_url && <a href={source.source_url} target="_blank" rel="noreferrer">访问原始来源 ↗</a>}
         {source?.licenseUrl && <a href={source.licenseUrl} target="_blank" rel="noreferrer">查看许可 ↗</a>}
@@ -122,7 +122,7 @@ export default function ImageViewer({ asset, label, variant = 'main', caption })
           <span>{asset.exhibitType || '历史档案'}</span>
           <strong>{title}</strong>
           <p>{asset.description}</p>
-          <small>来源 · {asset.sourceName || source?.source_name || '馆藏档案'}</small>
+          <small>来源 · {source?.source_name || '馆藏档案'}</small>
         </figcaption>
       )}
       {gallery && <PhotoDialog items={gallery} index={index} onSelect={setIndex} onClose={() => setGallery(null)} />}
